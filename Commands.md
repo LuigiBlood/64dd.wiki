@@ -9,11 +9,11 @@ It's actually ignored by the 64DD, but it's there.
     ASIC_CMD << 0x00000000
 
 - Seek (Read)  
-    ASIC_DATA << 0xTTTT0000 (Replace TTTT with Track)  
+    ASIC_DATA << 0xTTTT0000 (Replace TTTT with Track number)  
     ASIC_CMD << 0x00010001
 
 - Seek (Write)  
-    ASIC_DATA << 0xTTTT0000 (Replace TTTT with Track)  
+    ASIC_DATA << 0xTTTT0000 (Replace TTTT with Track number)  
     ASIC_CMD << 0x00020001
 
 - Recalibration (?)  
