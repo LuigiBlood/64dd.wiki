@@ -2,6 +2,9 @@
 If the commands ends with 0001, a disk is needed.
 It's actually ignored by the 64DD, but it's there.
 
+`<<` : Send data to register.  
+`>>` : Returned data.
+
 - No operation  
     ASIC_CMD << 0x00000000
 
