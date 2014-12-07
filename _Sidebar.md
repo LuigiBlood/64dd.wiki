@@ -1,7 +1,7 @@
 # 64DD I/O
 * [[Memory Map]]
 * [[Commands]]
-* [[Registers I/O]]
+* [[Registers]]
 * [[Micro Sequencer]]
 
 # Disk
