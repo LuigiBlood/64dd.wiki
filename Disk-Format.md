@@ -105,7 +105,7 @@ And the way to calculate the track based on the LBA:
 `Track = LBA >> 1`
 
 ## System Data
-* Retail Disk (Grey)
+* **Retail Disk (Grey)**
  * LBA 0: System Data
  * LBA 1: System Data (Spare)
  * LBA 8: System Data (Spare)
@@ -113,7 +113,7 @@ And the way to calculate the track based on the LBA:
  * LBA 12: False C2 data check (copy protection)
  * LBA 14: Disk ID (Spare)
  * LBA 15: Disk ID
-* Development Disk (Blue)
+* **Development Disk (Blue)**
  * LBA 2: System Data
  * LBA 3: System Data (Spare)
  * LBA 10: System Data (Spare)
