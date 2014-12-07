@@ -1,3 +1,5 @@
 Welcome to the 64dd wiki!
 
-I will put some documentation in here.
+It contains documentation of the 64DD hardware, so you can know how it works, so you emulate it, or make something else with it, no idea, but anyway this is rad.
+
+Lots of information comes from kammedo, jrra, OzOnE, and also myself.
