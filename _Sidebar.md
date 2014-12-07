@@ -6,3 +6,7 @@
 
 # Disk
 * [[Disk Format]]
+
+# Emulation
+* [[Emulation Info]]
+* [[Disk Dump Format]]
