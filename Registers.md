@@ -14,26 +14,28 @@ Unknown.
 This is where you send [[Commands]].
 
 ## Status
-`(0x05000508: ASIC_STATUS) ` 
+`(0x05000508: ASIC_STATUS)`  
 Contains 64DD status and interrupt masks.  
-- Data Request (0x40000000)
-- C2 Transfer (0x10000000)
-- Buffer Manager Error (0x08000000)
-- Buffer Manager Interrupt (0x04000000)
-- Mechanic Interrupt (0x02000000)
-- Disk Present (0x01000000)
-- Busy State (0x00800000)
-- Reset State (0x00400000)
-- Motor NOT Spinning (0x00100000)
-- Head Retracted (0x00080000)
-- Write Protect Error (0x00040000)
-- Mechanic Error (0x00020000)
-- Disk Change (0x00010000)
+
+    - Data Request              (0x40000000)
+    - C2 Transfer               (0x10000000)
+    - Buffer Manager Error      (0x08000000)
+    - Buffer Manager Interrupt  (0x04000000)
+    - Mechanic Interrupt        (0x02000000)
+    - Disk Present              (0x01000000)
+    - Busy State                (0x00800000)
+    - Reset State               (0x00400000)
+    - Motor NOT Spinning        (0x00100000)
+    - Head Retracted            (0x00080000)
+    - Write Protect Error       (0x00040000)
+    - Mechanic Error            (0x00020000)
+    - Disk Change               (0x00010000)
 
 ### Drive Modes
 The following bits translates to several modes:
-- Motor NOT Spinning (0x00100000)
-- Head Retracted (0x00080000)
+
+    - Motor NOT Spinning  (0x00100000)
+    - Head Retracted      (0x00080000)
 
 They can tell in whether mode the 64DD drive currently is:
 - Sleep Mode:   `1 1` (Motor NOT Spinning, Head Retracted)
@@ -50,37 +52,40 @@ Tells the current track sent to the drive.
 ## Buffer Manager Status
 `0x05000510: ASIC_BM_STATUS`  
 Obviously tells the status of the Buffer Manager.  
-- Running (0x80000000)
-- Error (0x04000000)
-- Micro Status? (0x02000000)
-- Block Transfer (0x01000000)
-- C1 Correction (0x00800000)
-- C1 Double (0x00400000)
-- C1 Single (0x00200000)
-- C1 Error (0x00010000)
+
+    - Running         (0x80000000)
+    - Error           (0x04000000)
+    - Micro Status?   (0x02000000)
+    - Block Transfer  (0x01000000)
+    - C1 Correction   (0x00800000)
+    - C1 Double       (0x00400000)
+    - C1 Single       (0x00200000)
+    - C1 Error        (0x00010000)
 
 ## Buffer Manager Control
 `0x05000510: ASIC_BM_CTL`  
 This is where you send Buffer Manager Control bits:  
-- Start Buffer Manager (0x80000000)
-- Buffer Manager Mode (0x40000000)
-- BM Interrupt Mask (0x20000000)
-- Buffer Manager Reset (0x10000000)
-- Disable OR Check? (0x08000000)
-- Disable C1 Correction (0x04000000)
-- Block Transfer (0x02000000)
-- Mechanic Interrupt Reset (0x01000000)
+
+    - Start Buffer Manager      (0x80000000)
+    - Buffer Manager Mode       (0x40000000)
+    - BM Interrupt Mask         (0x20000000)
+    - Buffer Manager Reset      (0x10000000)
+    - Disable OR Check?         (0x08000000)
+    - Disable C1 Correction     (0x04000000)
+    - Block Transfer            (0x02000000)
+    - Mechanic Interrupt Reset  (0x01000000)
 
 ## Sector Error Status
 `0x05000514: ASIC_ERR_SECTOR`  
-- AM Fail (0x80000000)
-- Micro Fail (0x40000000)
-- Spindle Fail (0x20000000)
-- Overrun (0x10000000)
-- Offtrack (0x08000000)
-- No Disk (0x04000000)
-- Clock Unlock (0x02000000)
-- Self Stop (0x01000000)
+
+    - AM Fail       (0x80000000)
+    - Micro Fail    (0x40000000)
+    - Spindle Fail  (0x20000000)
+    - Overrun       (0x10000000)
+    - Offtrack      (0x08000000)
+    - No Disk       (0x04000000)
+    - Clock Unlock  (0x02000000)
+    - Self Stop     (0x01000000)
 
 ## Micro Sequencer Status
 `(0x05000518: ASIC_SEQ_STATUS)`  
@@ -88,8 +93,9 @@ Unknown.
 
 ## Micro Sequencer Control
 `(0x05000518: ASIC_SEQ_CTL)`  
-- MSEQ Interrupt Mask (0x80000000)
-- MSEQ Enable (0x40000000)
+
+    - MSEQ Interrupt Mask  (0x80000000)
+    - MSEQ Enable          (0x40000000)
 
 ## Current Sector
 `(0x0500051C: ASIC_CUR_SECTOR)`  
