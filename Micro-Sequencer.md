@@ -2,7 +2,7 @@ The Micro Sequencer is used to read from/write to the disk.
 The software copies 64 bytes to the MSEQ RAM and changes a few details as well (shown below the versions used). The idea is to run the Micro Sequencer to copy the data from/to the buffer.
 
 There are different versions of them:
-
+## Read
 **64DD IPL** - 0x36938  
 
     0000: 00 01 00 00 00 02 02 00 80 03 01 00 82 04 00 00
@@ -10,15 +10,15 @@ There are different versions of them:
     0020: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
     0030: 00 00 00 00 00 00 00 00 00 00 00 00 00 06 00 00
 
-**Other games** - Dezaemon 3D (J) as an exemple  
-Read - 0x3E940  
+**Other games** - Dezaemon 3D (J) - 0x3E940  
 
     0000: 00 01 00 00 00 02 02 00 80 03 01 00 82 04 00 00
     0010: A8 05 00 00 A0 06 06 00 31 76 00 00 00 02 03 00
     0020: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
     0030: 00 00 00 00 00 00 00 00 00 00 00 00 04 06 00 00
 
-RW area? - 0x3E980  
+## Write
+**Other Games** - Dezaemon 3D (J) - 0x3E980  
 
     0000: 40 02 00 00 00 02 00 00 40 13 0B 00 42 14 01 00
     0010: 68 05 00 00 50 06 06 00 40 17 02 FF 01 87 00 00
