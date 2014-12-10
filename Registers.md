@@ -1,0 +1,118 @@
+**Every registers uses the upper 16-bit for communication.**
+
+## Data
+`(0x05000500: ASIC_DATA)`  
+This is the data feed for [[Commands]].  
+You may need to put the necessary data for certain commands, while commands can also return data to this register.
+
+## Misc Register
+`(0x05000504: ASIC_MISC_REG)`  
+Unknown.
+
+## Command
+`(0x05000508: ASIC_CMD)`  
+This is where you send [[Commands]].
+
+## Status
+`(0x05000508: ASIC_STATUS) ` 
+Contains 64DD status and interrupt masks.  
+- Data Request (0x40000000)
+- C2 Transfer (0x10000000)
+- Buffer Manager Error (0x08000000)
+- Buffer Manager Interrupt (0x04000000)
+- Mechanic Interrupt (0x02000000)
+- Disk Present (0x01000000)
+- Busy State (0x00800000)
+- Reset State (0x00400000)
+- Motor NOT Spinning (0x00100000)
+- Head Retracted (0x00080000)
+- Write Protect Error (0x00040000)
+- Mechanic Error (0x00020000)
+- Disk Change (0x00010000)
+
+### Drive Modes
+The following bits translates to several modes:
+- Motor NOT Spinning (0x00100000)
+- Head Retracted (0x00080000)
+
+They can tell in whether mode the 64DD drive currently is:
+- Sleep Mode:   `1 1` (Motor NOT Spinning, Head Retracted)
+- Standby Mode: `0 1` (Motor Spinning, Head Retracted)
+- Active Mode:  `0 0` (Motor Spinning, Head not retracted)
+
+### 64DD Presence Check
+The software masks this status with 0x0000FFFF and if it's not 0, it means the 64DD isn't plugged in.
+
+## Current Track
+`(0x0500050C: ASIC_CUR_TK)`  
+Tells the current track sent to the drive.
+
+## Buffer Manager Status
+`0x05000510: ASIC_BM_STATUS`  
+Obviously tells the status of the Buffer Manager.  
+- Running (0x80000000)
+- Error (0x04000000)
+- Micro Status? (0x02000000)
+- Block Transfer (0x01000000)
+- C1 Correction (0x00800000)
+- C1 Double (0x00400000)
+- C1 Single (0x00200000)
+- C1 Error (0x00010000)
+
+## Buffer Manager Control
+`0x05000510: ASIC_BM_CTL`  
+This is where you send Buffer Manager Control bits:  
+- Start Buffer Manager (0x80000000)
+- Buffer Manager Mode (0x40000000)
+- BM Interrupt Mask (0x20000000)
+- Buffer Manager Reset (0x10000000)
+- Disable OR Check? (0x08000000)
+- Disable C1 Correction (0x04000000)
+- Block Transfer (0x02000000)
+- Mechanic Interrupt Reset (0x01000000)
+
+## Sector Error Status
+`0x05000514: ASIC_ERR_SECTOR`  
+- AM Fail (0x80000000)
+- Micro Fail (0x40000000)
+- Spindle Fail (0x20000000)
+- Overrun (0x10000000)
+- Offtrack (0x08000000)
+- No Disk (0x04000000)
+- Clock Unlock (0x02000000)
+- Self Stop (0x01000000)
+
+## Micro Sequencer Status
+`(0x05000518: ASIC_SEQ_STATUS)`  
+Unknown.
+
+## Micro Sequencer Control
+`(0x05000518: ASIC_SEQ_CTL)`  
+- MSEQ Interrupt Mask (0x80000000)
+- MSEQ Enable (0x40000000)
+
+## Current Sector
+`(0x0500051C: ASIC_CUR_SECTOR)`  
+Tells the current sector in the track, but also the Index Lock (0x60000000).
+
+## Hard Reset
+`(0x05000520: ASIC_HARD_RESET)`  
+Write 0xAAAA0000 to reset the drive.  
+This is done by most games (IPL too) after setting the PI.
+
+## Sector Size
+`(0x05000528: ASIC_HOST_SECBYTE)`  
+This is where you send the size of the sector (minus 1, 0 counts) you want to get.
+
+## Sectors per Block, Full Size
+`(0x05000530: ASIC_SEC_BYTE)`
+
+`0xSSBB0000`  
+- SS = Number of sectors in a block minus the gap sector, so usually 89 (0x59).
+- BB = Number of bytes in each sector INCLUDING C1 data (+ 7 bytes) [0 also counts here].
+
+## ID
+`(0x05000540: ASIC_ID_REG)`  
+Returns the following:
+- 0x00030000 for Retail 64DD
+- 0x00040000 for Development 64DD
