@@ -2,6 +2,8 @@
 If the commands ends with 0001, a disk is needed.
 It's actually ignored by the 64DD, but it's there.
 
+Notice also that when each command are done, MECHA_INT is issued.
+
 `<<` : Send data to register.  
 `>>` : Returned data.
 
