@@ -64,8 +64,10 @@ Obviously tells the status of the Buffer Manager.
 
 ## Buffer Manager Control
 `0x05000510: ASIC_BM_CTL`  
-This is where you send Buffer Manager Control bits:  
+This is where you send Buffer Manager Control bits, as well as the Sector number.  
+`0xSSNN0000`  
 
+    SS=
     - Start Buffer Manager      (0x80000000)
     - Buffer Manager Mode       (0x40000000)
     - BM Interrupt Mask         (0x20000000)
@@ -74,6 +76,9 @@ This is where you send Buffer Manager Control bits:
     - Disable C1 Correction     (0x04000000)
     - Block Transfer            (0x02000000)
     - Mechanic Interrupt Reset  (0x01000000)
+    
+    NN=
+    Sector Number to read/write (0x00~59 = Block 0, 0x5A~B3 = Block 1)
 
 ## Sector Error Status
 `0x05000514: ASIC_ERR_SECTOR`  
