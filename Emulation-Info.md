@@ -1,4 +1,4 @@
-What's coming up in this page are mostly advices on how to do GOOD 64DD emulation.
+What's coming up in this page are mostly advices from me on how to do GOOD 64DD emulation.
 
 * **Make it so we can change disks DURING gameplay.** There's even a bit that tells the disk might have changed on the 64DD I/O.
  * Some games uses this to copy files between games, like F-Zero X Expansion Kit that actually has Mario Artist data in it, you need to run Mario Artist Paint Studio, THEN change the disk to access the pictures.
