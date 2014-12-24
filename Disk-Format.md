@@ -28,14 +28,7 @@ Each zone has a specific number of tracks depending on the head, which **each co
 A total of **2222 (0x8AE) tracks**, for a total of **4444 (0x115C) blocks**.
 Weird, the reported Max LBA (blocks) is 4316 (0x10DC). This is actually because of the 4 alternate tracks, they don't count here for some reason.
 
-The number of sectors in each block is however **constant**:  
-* 85 User Sectors
-* 4 C2 Correction Sectors
-* 1 Gap Sector
-
-Brings us to a total of **90 sectors**. But usually only 89 is read because the Gap Sector is unnecessary for use.
-
-**But depending on the zone, the sector size (in bytes) changes:**
+## Sector Size
 * Zone 0: 232 bytes
 * Zone 1: 216 bytes (-16)
 * Zone 2: 208 bytes (- 8)
@@ -47,6 +40,24 @@ Brings us to a total of **90 sectors**. But usually only 89 is read because the 
 * Zone 8: 112 bytes (-16)
 
 You can also add up 7 bytes of C1 correction data, which is automatically done by the 64DD hardware, unlike C2 correction which needs to be done by the N64 software.
+
+The number of sectors in each block is **constant**:  
+* 85 User Sectors
+* 4 C2 Correction Sectors
+* 1 Gap Sector
+
+Brings us to a total of **90 sectors**. But usually only 89 is read because the Gap Sector is unnecessary for use.
+
+## Block Size (User Data only)
+* Zone 0: 19720 bytes
+* Zone 1: 18360 bytes
+* Zone 2: 17680 bytes
+* Zone 3: 16320 bytes
+* Zone 4: 14960 bytes
+* Zone 5: 13600 bytes
+* Zone 6: 12240 bytes
+* Zone 7: 10880 bytes
+* Zone 8: 9520 bytes
 
 ## Disk Areas and Types
 The disk is made of 2 different areas:
