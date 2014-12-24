@@ -7,26 +7,27 @@ Those are physical zones, read from the periphery to the center of the disk.
 
 Each zone has a specific number of tracks depending on the head, which **each contains 2 blocks**:  
 * Head 0
- * Zone 0: 150 tracks, 300 blocks total (including System Area + 4 Alternate Tracks)
- * Zone 1: 150 tracks, 300 blocks total (including 4 Alternate Tracks)
- * Zone 2: 141 tracks, 282 blocks total (including 4 Alternate Tracks)
- * Zone 3: 141 tracks, 282 blocks total (including 4 Alternate Tracks)
- * Zone 4: 141 tracks, 282 blocks total (including 4 Alternate Tracks)
- * Zone 5: 141 tracks, 282 blocks total (including 4 Alternate Tracks)
- * Zone 6: 141 tracks, 282 blocks total (including 4 Alternate Tracks)
- * Zone 7: 106 tracks, 212 blocks total (including 4 Alternate Tracks)
+ * Zone 0: 146 tracks, 292 blocks total (including System Area)
+ * Zone 1: 146 tracks, 292 blocks total
+ * Zone 2: 137 tracks, 274 blocks total
+ * Zone 3: 137 tracks, 274 blocks total
+ * Zone 4: 137 tracks, 274 blocks total
+ * Zone 5: 137 tracks, 274 blocks total
+ * Zone 6: 137 tracks, 274 blocks total
+ * Zone 7: 102 tracks, 204 blocks total
 * Head 1
- * Zone 1: 150 tracks, 300 blocks total (including 4 Alternate Tracks)
- * Zone 2: 150 tracks, 300 blocks total (including 4 Alternate Tracks)
- * Zone 3: 141 tracks, 282 blocks total (including 4 Alternate Tracks)
- * Zone 4: 141 tracks, 282 blocks total (including 4 Alternate Tracks)
- * Zone 5: 141 tracks, 282 blocks total (including 4 Alternate Tracks)
- * Zone 6: 141 tracks, 282 blocks total (including 4 Alternate Tracks)
- * Zone 7: 141 tracks, 282 blocks total (including 4 Alternate Tracks)
- * Zone 8: 106 tracks, 212 blocks total (including 4 Alternate Tracks)
+ * Zone 1: 146 tracks, 292 blocks total
+ * Zone 2: 146 tracks, 292 blocks total
+ * Zone 3: 137 tracks, 274 blocks total
+ * Zone 4: 137 tracks, 274 blocks total
+ * Zone 5: 137 tracks, 274 blocks total
+ * Zone 6: 137 tracks, 274 blocks total
+ * Zone 7: 137 tracks, 274 blocks total
+ * Zone 8: 102 tracks, 204 blocks total
 
-A total of **2222 (0x8AE) tracks**, for a total of **4444 (0x115C) blocks**.
-Weird, the reported Max LBA (blocks) is 4316 (0x10DC). This is actually because of the 4 alternate tracks, they don't count here for some reason.
+A total of **2158 (0x86E) tracks**, for a total of **4316 (0x10DC) blocks**.
+
+If you add 4 alternate tracks to all of the zones, there's a total of 2222 (0x8AE) tracks = 4444 (0x115C) blocks.
 
 ## Sector Size
 * Zone 0: 232 bytes
