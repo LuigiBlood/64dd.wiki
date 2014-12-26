@@ -120,28 +120,28 @@ And the way to calculate the track based on the LBA:
 * **Retail Disk (Grey)**
  * LBA 0: System Data 1
  * LBA 1: System Data 1
- * LBA 2: System Data 2 (Last sector of Data 1 repeated)
- * LBA 3: System Data 2
+ * LBA 2: System Data 2 (Last sector of Data 1 repeated) [READ ERROR]
+ * LBA 3: System Data 2 [READ ERROR]
  * LBA 4: System Data 1 (Slightly different)
  * LBA 5: System Data 1 (Slightly different)
  * LBA 6: System Data 3
- * LBA 7: System Data 3
+ * LBA 7: System Data 3 [READ ERROR]
  * LBA 8: System Data 1
  * LBA 9: System Data 1
- * LBA 10: System Data 2
- * LBA 11: System Data 2
- * LBA 12: False C2 data check (copy protection)
+ * LBA 10: System Data 2 [READ ERROR]
+ * LBA 11: System Data 2 [READ ERROR]
+ * LBA 12: False C2 data check (copy protection) [READ ERROR]
  * LBA 13: 00
  * LBA 14: Disk ID 1 (Spare)
  * LBA 15: Disk ID 1
- * LBA 16: Disk ID 2 (last sector of ID 1 repeated)
- * LBA 17: Disk ID 2
- * LBA 18: Disk ID 2
- * LBA 19: Disk ID 2
- * LBA 20: Disk ID 2
- * LBA 21: Disk ID 2
- * LBA 22: Disk ID 2
- * LBA 23: Disk ID 2
+ * LBA 16: Disk ID 2 (last sector of ID 1 repeated) [READ ERROR]
+ * LBA 17: Disk ID 2 [READ ERROR]
+ * LBA 18: Disk ID 2 [READ ERROR]
+ * LBA 19: Disk ID 2 [READ ERROR]
+ * LBA 20: Disk ID 2 [READ ERROR]
+ * LBA 21: Disk ID 2 [READ ERROR]
+ * LBA 22: Disk ID 2 [READ ERROR]
+ * LBA 23: Disk ID 2 [READ ERROR]
 * **Development Disk (Blue)**
  * LBA 2: System Data
  * LBA 3: System Data (Spare)
