@@ -60,6 +60,9 @@ Brings us to a total of **90 sectors**. But usually only 89 is read because the 
 * Zone 7: 10880 bytes
 * Zone 8: 9520 bytes
 
+## Total Disk Size
+Total Disk Size including System Data: 64931840 bytes (0x3DEC800).
+
 ## Disk Areas and Types
 The disk is made of 2 different areas:
 * **ROM Area**
