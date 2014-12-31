@@ -127,7 +127,7 @@ And the way to calculate the track based on the LBA:
  * LBA 3: [READ ERROR]
  * LBA 4: System Data 1 (Slightly different)
  * LBA 5: System Data 1 (Slightly different)
- * LBA 6: System Data 3
+ * LBA 6: System Data 2
  * LBA 7: [READ ERROR]
  * LBA 8: System Data 1
  * LBA 9: System Data 1
@@ -135,8 +135,8 @@ And the way to calculate the track based on the LBA:
  * LBA 11: [READ ERROR]
  * LBA 12: False C2 data check (copy protection) [READ ERROR]
  * LBA 13: 00s
- * LBA 14: Disk ID 1 (Spare)
- * LBA 15: Disk ID 1
+ * LBA 14: Disk ID (Spare)
+ * LBA 15: Disk ID
  * LBA 16: [READ ERROR]
  * LBA 17: [READ ERROR]
  * LBA 18: [READ ERROR]
@@ -153,16 +153,25 @@ And the way to calculate the track based on the LBA:
  * LBA 12: False C2 data check (copy protection)
  * LBA 13: Disk ID (Spare)
  * LBA 14: Disk ID
+ * LBA 15: 00s
 
 Other blocks are unknown.
 
 System Data 1:
-* Country? (4 bytes)
-* Dummy (1 byte)
-* **Disk Type (1 byte)**
-* IPL LBA 0 Number of blocks to load (2 bytes)
-* Number of defects in logical zones (32 bytes)
-* Data, Cylinder Defects (128 bytes)
+* 0x00: Country? (4 bytes)
+* 0x04: Dummy (1 byte)
+* 0x05: **Disk Type (1 byte)**
+* 0x06: IPL LBA 0 Number of blocks to load (2 bytes)
+* 0x1C: IPL RAM Load Address (4 bytes)
+* 0xE0: Unformatted Blocks Ranges (8 bytes)
 
-False C2 data check:
-Full of 0xFF, except the last 208 bytes, made of 0x4E.
+**Unformatted Blocks Ranges:**  
+* 0xE0: Range 1 Start
+* 0xE2: Range 1 End (usually first RAM block)
+* 0xE4: Range 2 Start
+* 0xE6: Range 2 End (0xFFFF)
+
+The base LBA for those is 24, it ignores the System Area Blocks, so you need to add +24 if you count the System Area.
+
+**False C2 data check:**  
+Full of 0xFF, except the last 208 bytes, made of 0x4E. (READ ERROR happens)
