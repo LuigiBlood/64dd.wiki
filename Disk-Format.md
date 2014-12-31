@@ -158,20 +158,19 @@ And the way to calculate the track based on the LBA:
 Other blocks are unknown.
 
 System Data 1:
-* 0x00: Country? (4 bytes)
-* 0x04: Dummy (1 byte)
-* 0x05: **Disk Type (1 byte)**
-* 0x06: IPL LBA 0 Number of blocks to load (2 bytes)
-* 0x1C: IPL RAM Load Address (4 bytes)
-* 0xE0: Unformatted Blocks Ranges (8 bytes)
+* 0x00: Country? (32-bit)
+* 0x04: Dummy (8-bit)
+* 0x05: Disk Type (8-bit)
+* 0x06: IPL LBA 0 Number of blocks to load (16-bit)
+* 0x1C: IPL RAM Load Address (32-bit)
+* 0xE0: ROM Area LBA End [Base LBA = 24] (16-bit)
+* 0xE2: RAM Area LBA Start [Base LBA = 24] (16-bit)
+* 0xE4: RAM Area LBA End [Base LBA = 24] (16-bit)
 
-**Unformatted Blocks Ranges:**  
-* 0xE0: Range 1 Start
-* 0xE2: Range 1 End (usually first RAM block)
-* 0xE4: Range 2 Start
-* 0xE6: Range 2 End (0xFFFF)
-
-The base LBA for those is 24, it ignores the System Area Blocks, so you need to add +24 if you count the System Area.
+**Disk Type:**  
+0xUT:  
+* U = 0 (Dev Disk), 1 = (Retail Disk)
+* T = Disk Type
 
 **False C2 data check:**  
 Full of 0xFF, except the last 208 bytes, made of 0x4E. (READ ERROR happens)
