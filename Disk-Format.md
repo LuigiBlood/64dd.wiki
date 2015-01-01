@@ -163,9 +163,9 @@ System Data 1:
 * 0x05: Disk Type (8-bit)
 * 0x06: IPL LBA 0 Number of blocks to load (16-bit)
 * 0x1C: IPL RAM Load Address (32-bit)
-* 0xE0: ROM Area LBA End [Base LBA = 24] (16-bit)
-* 0xE2: RAM Area LBA Start [Base LBA = 24] (16-bit)
-* 0xE4: RAM Area LBA End [Base LBA = 24] (16-bit)
+* 0xE0: ROM Area LBA End (16-bit) [Base LBA = 24]
+* 0xE2: RAM Area LBA Start (16-bit) [Base LBA = 24]
+* 0xE4: RAM Area LBA End (16-bit) [Base LBA = 24]
 
 **Disk Type:**  
 0xUT:  
