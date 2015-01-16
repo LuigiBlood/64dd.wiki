@@ -146,14 +146,19 @@ And the way to calculate the track based on the LBA:
  * LBA 22: [READ ERROR]
  * LBA 23: [READ ERROR]
 * **Development Disk (Blue)**
- * LBA 2: System Data
- * LBA 3: System Data (Spare)
- * LBA 10: System Data (Spare)
- * LBA 11: System Data (Spare)
- * LBA 12: False C2 data check (copy protection)
- * LBA 13: Disk ID (Spare)
+ * LBA 0: Fake System Data
+ * LBA 1: Fake System Data
+ * LBA 2: System Data 1
+ * LBA 3: System Data 1
+ * LBA 6: System Data 2
+ * LBA 8: Fake System Data
+ * LBA 9: Fake System Data
+ * LBA 10: System Data 1
+ * LBA 11: System Data 1
+ * LBA 12: False C2 data check (copy protection)?
+ * LBA 13: 00s?
  * LBA 14: Disk ID
- * LBA 15: 00s
+ * LBA 15: Disk ID?
 
 Other blocks are unknown.
 
@@ -174,3 +179,6 @@ System Data 1:
 
 **False C2 data check:**  
 Full of 0xFF, except the last 208 bytes, made of 0x4E. (READ ERROR happens)
+
+**Fake System Data**
+Type is always 0, and boot address is not present.
