@@ -3,4 +3,7 @@
  * LBA 14 Sector 0 - Disk ID (232 bytes padded to 256 with 0x00s)
  * User Area (ROM and RAM)
 
-(Current dumps does not follow this format as LBA 0 & 14 are missing.)
+(Old dumps does not follow this format as LBA 0 & 14 are missing.)
+
+## *.ndd format
+Contains all User Data in LBA order. (not physical order)
