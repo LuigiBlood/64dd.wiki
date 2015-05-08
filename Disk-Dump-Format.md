@@ -6,4 +6,4 @@
 (Old dumps does not follow this format as LBA 0 & 14 are missing.)
 
 ## *.ndd format
-Contains all User Data that the SDK can get. (not physical order)
+Contains all User Data that the SDK can get, including System Area. (not physical dump)
