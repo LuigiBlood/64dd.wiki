@@ -58,28 +58,28 @@ Notice also that when each command are done, MECHA_INT is issued.
     ASIC_CMD << 0x000E0001
 
 - Set Year/Month Time  
-    ASIC_DATA << 0xYYMM0000 (YY = Year, MM = Month)  
+    ASIC_DATA << 0xYYMM0000 (YY = Year, MM = Month, BCD)  
     ASIC_CMD << 0x000F0000
 
 - Set Day/Hour Time  
-    ASIC_DATA << 0xDDHH0000 (DD = Day, HH = Hour)  
+    ASIC_DATA << 0xDDHH0000 (DD = Day, HH = Hour, BCD)  
     ASIC_CMD << 0x00100000
 
 - Set Minute/Second Time  
-    ASIC_DATA << 0xMMSS0000 (MM = Minute, SS = Second)  
+    ASIC_DATA << 0xMMSS0000 (MM = Minute, SS = Second, BCD)  
     ASIC_CMD << 0x00110000
 
 - Get Year/Month Time  
     ASIC_CMD << 0x00120000  
-    ASIC_DATA >> 0xYYMM0000 (YY = Year, MM = Month)
+    ASIC_DATA >> 0xYYMM0000 (YY = Year, MM = Month, BCD)
 
 - Get Day/Hour Time  
     ASIC_CMD << 0x00130000  
-    ASIC_DATA >> 0xDDHH0000 (DD = Day, HH = Hour)
+    ASIC_DATA >> 0xDDHH0000 (DD = Day, HH = Hour, BCD)
 
 - Get Minute/Second Time  
     ASIC_CMD << 0x00140000  
-    ASIC_DATA >> 0xMMSS0000 (MM = Minute, SS = Second)
+    ASIC_DATA >> 0xMMSS0000 (MM = Minute, SS = Second, BCD)
 
 - Set LED Timer  
     ASIC_DATA << 0xIIOO0000 (II = LED-ON Time, OO = LED-OFF Time)  
