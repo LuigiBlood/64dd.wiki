@@ -1,7 +1,6 @@
 ## * Memory Map *
     0x05000000 - 64DD I/O access
-    0x06000000 - 64DD IPL ROM (Retail only)
-    (Development 64DD IPL4ROM uses normal cartridge space)
+    0x06000000 - 64DD IPL ROM/DISK Cart (Dev)
 
 ## * I/O Map *
     0x05000000 - C2 Sector Buffer				(ASIC_C2_BUFF)
