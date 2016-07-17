@@ -49,7 +49,14 @@ Notice also that when each command are done, MECHA_INT is issued.
 
 - Request Status  
     ASIC_CMD << 0x000C0000  
-    ASIC_DATA >> 0x????0000
+    ASIC_DATA >> 0xSSSS0000 (SSSS = Status)  
+    Bitmask & Sense Code:
+    - `00010000` DIAGNOSTIC_FAILURE
+    - `00020000` NO_REFERENCE_POSITION_FOUND
+    - `00040000` DRIVE_NOT_READY
+    - `00080000` NO_SEEK_COMPLETE
+    - `00200000` INCOMPATIBLE_MEDIUM
+    - Every other bit does DEVICE_COMMUNICATION_FAILURE sense code.
 
 - Standby  
     ASIC_CMD << 0x000D0000
