@@ -11,11 +11,11 @@ Notice also that when each command are done, MECHA_INT is issued.
     ASIC_CMD << 0x00000000
 
 - Seek (Read)  
-    ASIC_DATA << 0xTTTT0000 (Replace TTTT with Track number)  
+    ASIC_DATA << 0xHTTT0000 (Replace TTT with Track number; H with Head number [0-1])  
     ASIC_CMD << 0x00010001
 
 - Seek (Write)  
-    ASIC_DATA << 0xTTTT0000 (Replace TTTT with Track number)  
+    ASIC_DATA << 0xHTTT0000 (Replace TTT with Track number; H with Head number [0-1])  
     ASIC_CMD << 0x00020001
 
 - Recalibration (?)  
