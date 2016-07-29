@@ -28,11 +28,11 @@ Notice also that when each command are done, MECHA_INT is issued.
     ASIC_CMD << 0x00050001
 
 - Set Standby Delay  
-    ASIC_DATA << 0x00SS0000 (Replace 00SS with seconds)  
+    ASIC_DATA << 0x00SS0000 (Replace SS with seconds)  
     ASIC_CMD << 0x00060000
 
 - Set Sleep Delay  
-    ASIC_DATA << 0x00SS0000 (Replace 00SS with seconds)  
+    ASIC_DATA << 0x00SS0000 (Replace SS with seconds)  
     ASIC_CMD << 0x00070000
 
 - Clear Disk Change flag  
