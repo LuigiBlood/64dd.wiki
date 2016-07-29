@@ -47,7 +47,7 @@ The software masks this status with 0x0000FFFF and if it's not 0, it means the 6
 
 ## Current Track
 `(0x0500050C: ASIC_CUR_TK)`  
-Tells the current track sent to the drive.
+Tells the current track sent to the drive, ORed with 0x60000000 for being Index Locked.
 
 ## Buffer Manager Status
 `0x05000510: ASIC_BM_STATUS`  
