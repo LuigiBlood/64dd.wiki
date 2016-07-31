@@ -89,14 +89,14 @@ Full of 0xFF, except the last 208 bytes, made of 0x4E. (READ ERROR happens)
 If read is successful, disk is considered development.
 
 ## Disk ID
-* 0x00 - ID code [ASCII] (4 bytes)
-* 0x04 - Version [BCD] (1 byte)
-* 0x05 - Disk Number [BCD] (1 byte)
-* 0x06 - RAM Use (1 byte)
+* 0x00 - ID code `[ASCII] (4 bytes)`
+* 0x04 - Version `[BCD] (1 byte)`
+* 0x05 - Disk Number `[BCD] (1 byte)`
+* 0x06 - RAM Use `(1 byte)`
  * `0x00` Does not use MFS
  * `0x01` Does use MFS
-* 0x07 - Disk Use (1 byte)
-* 0x08 - Factory Line Number [BCD] (8 bytes)
-* 0x10 - Production Time [BCD] (8 bytes)
-* 0x18 - Company Code [ASCII] (2 bytes)
-* 0x1A - Free Area (6 bytes)
+* 0x07 - Disk Use `[BCD] (1 byte)`
+* 0x08 - Factory Line Number `[BCD] (8 bytes)`
+* 0x10 - Production Time `[BCD] (8 bytes)`
+* 0x18 - Company Code `[ASCII] (2 bytes)`
+* 0x1A - Free Area `(6 bytes)`
