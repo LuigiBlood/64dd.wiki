@@ -3,8 +3,7 @@
  * LBA 0-1: System Data
  * LBA 2-3: [READ ERROR]
  * LBA 4-5: System Data (Slightly different)
- * LBA 6: Unknown Data
- * LBA 7: [READ ERROR]
+ * LBA 6-7: Unknown Data
  * LBA 8-9: System Data
  * LBA 10-11: [READ ERROR]
  * LBA 12: Development Disk Detection [READ MUST FAIL]
