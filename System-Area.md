@@ -23,7 +23,7 @@
  * LBA 16-23: [READ ERROR] [232 bytes sector size]
 
 ## Retail System Data
-* 0x00: Country (32-bit)
+* 0x00: Region (32-bit)
  * ***E848D316*** - Japanese
  * ***2263EE56*** - USA?
 * 0x04: Always 0x10 (8-bit)
