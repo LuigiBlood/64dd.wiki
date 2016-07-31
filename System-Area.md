@@ -22,6 +22,8 @@
  * LBA 14-15: Disk ID [232 bytes sector size]
  * LBA 16-23: [READ ERROR] [232 bytes sector size]
 
+_Some of the Read Errors still outputs data similar to the other kind of disk._
+
 ## Retail System Data
 * 0x00: Region (32-bit)
  * ***E848D316*** - Japanese
