@@ -6,6 +6,7 @@
 
 # Disk
 * [[Disk Format]]
+* [[System Area]]
 
 # Emulation
 * [[Emulation Info]]
