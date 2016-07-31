@@ -29,9 +29,7 @@ Each zone has a specific number of tracks depending on the head, which **each co
 
 A total of **2158 (0x86E) tracks**, for a total of **4316 (0x10DC) blocks**.
 
-If you add 4 alternate tracks to all of the zones, there's a total of 2222 (0x8AE) tracks = 4444 (0x115C) blocks.
-
-## Sector Size
+### Sector Size
 * Zone 0: 232 bytes
 * Zone 1: 216 bytes (-16)
 * Zone 2: 208 bytes (- 8)
@@ -49,9 +47,9 @@ The number of sectors in each block is **constant**:
 * 4 C2 Correction Sectors
 * 1 Gap Sector
 
-Brings us to a total of **90 sectors**. But usually only 89 is read because the Gap Sector is unnecessary for use.
+Brings us to a total of **90 sectors**..
 
-## Block Size (User Data only)
+### Block Size (User Data only)
 * Zone 0: 19720 bytes
 * Zone 1: 18360 bytes
 * Zone 2: 17680 bytes
@@ -62,14 +60,14 @@ Brings us to a total of **90 sectors**. But usually only 89 is read because the 
 * Zone 7: 10880 bytes
 * Zone 8: 9520 bytes
 
-## Total Disk Size
+### Total Disk Size (User Data only)
 Total Disk Size including System Data: 64931840 bytes (0x3DEC800).
 
-## Disk Areas and Types
+### Disk Areas and Types
 The disk is made of 2 different areas:
 * **ROM Area**
  * System Data: Actually hidden by the SDK for access, it contains TOC, Disk ID and other things.
- * User Data (ROM): Contains generic data.
+ * User Data (ROM): Contains generic data. Cannot be rewritten on a retail disk.
 * **RAM Area**
  * User Data (RAM): Contains generic saved data.
 
@@ -82,8 +80,9 @@ The disk is made of 2 different areas:
 * Type 5: ROM Zone 0~7 - RAM Zone 8
 * Type 6: ROM Zone 0~8 (ROM ONLY)
 
+## Disk Access via 64DD library software
 ### Disk Zone Order
-Keep in mind that **the 64DD reads the ROM AREA FIRST no matter what.**  
+Keep in mind that **the 64DD library reads the ROM AREA FIRST no matter what.**  
 Let me take an exemple from which order zones are read from Disk Type 0:
 * **ROM area**
  * Head 0, Zone 0
@@ -106,17 +105,5 @@ Let me take an exemple from which order zones are read from Disk Type 0:
 
 We know that Type 0 has ROM area using Zones 0-2. On Head 0 it reads from the periphery to the center, while on Head 1 it's the opposite, so it's incrementing on Head 0 and decrementing once on Head 1.
 
-## LBA addressing
-Keep in mind that most games uses LBA as an offset to read a block.
-However it is not working like you may think it is. Remind you: each tracks are made of 2 blocks, but the way it reads is like this:
-* LBA 0: Track 0, Block 0
-* LBA 1: Track 0, Block 1
-* LBA 2: Track 1, Block 1
-* LBA 3: Track 1, Block 0  
-[...]
-
-The way to calculate which block is gonna be read is like this:  
-`Block = LBA.bit0 XOR LBA.bit1`
-
-And the way to calculate the track based on the LBA:  
-`Track = LBA >> 1`
+### LBA addressing
+(To be rewritten later)
