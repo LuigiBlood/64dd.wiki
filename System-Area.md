@@ -1,5 +1,5 @@
 # System Area Map #
-* **Retail Disk (Grey) - 232 bytes**
+* **Retail Disk (Grey) - 232 bytes sector size**
  * LBA 0-1: System Data 1
  * LBA 2-3: [READ ERROR]
  * LBA 4-5: System Data 1 (Slightly different)
@@ -11,7 +11,7 @@
  * LBA 13: 00s
  * LBA 14-15: Disk ID
  * LBA 16-23: [READ ERROR]
-* **Development Disk (Blue) - 192 bytes**
+* **Development Disk (Blue) - 192 bytes sector size**
  * LBA 0-1: [READ ERROR]
  * LBA 1: Fake System Data
  * LBA 2: System Data 1
@@ -21,8 +21,8 @@
  * LBA 10-11: Fake System Data
  * LBA 12: Development Disk Detection [READ MUST SUCCEED]
  * LBA 13: 00s
- * LBA 14-15: Disk ID [232 bytes]
- * LBA 16-23: [READ ERROR] [232 bytes]
+ * LBA 14-15: Disk ID [232 bytes sector size]
+ * LBA 16-23: [READ ERROR] [232 bytes sector size]
 
 # Retail System Data #
 * 0x00: Country (32-bit)
