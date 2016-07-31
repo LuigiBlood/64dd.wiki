@@ -16,7 +16,7 @@
  * LBA 2-3: System Data 1
  * LBA 6-7: System Data 2
  * LBA 8-9: [READ ERROR]
- * LBA 10-11: Fake System Data
+ * LBA 10-11: System Data 1
  * LBA 12: Development Disk Detection [READ MUST SUCCEED]
  * LBA 13: 00s
  * LBA 14-15: Disk ID [232 bytes sector size]
