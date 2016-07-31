@@ -1,3 +1,5 @@
+## THIS PAGE IS FULL OF SHIT, WILL BE REDONE
+
 ## Disk Format
 A disk contains **2 heads** (top and bottom), each 8 different zones:  
 * Head 0: Zone 0 to 7  
