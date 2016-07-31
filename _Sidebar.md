@@ -5,7 +5,8 @@
 * [[Micro Sequencer]]
 
 # Disk
-* [[Disk Format]]
+* [[Disk Format (SDK)]]
+* [[Disk Format (Physical)]]
 * [[System Area]]
 
 # Emulation
