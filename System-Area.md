@@ -50,7 +50,7 @@
 * 0x17: Offset to Area Mapping (8-bit) [Base Offset = 0x20] [Usually to 0xE0]
 * 0x18: Always 0xFFFFFFFF (32-bit)
 * 0x1C: IPL RAM Load Address (32-bit)
-* 0x20: Alternate Tracks List
+* 0x20: Alternate Tracks List (Begins with Head 0 Zone 0)
 * 0xE0: ROM Area LBA End (16-bit) [Base LBA = 24]
 * 0xE2: RAM Area LBA Start (16-bit) [Base LBA = 24]
 * 0xE4: RAM Area LBA End (16-bit) [Base LBA = 24]
@@ -80,7 +80,7 @@
 * 0x17: Offset to Area Mapping (8-bit) [Base Offset = 0x20] [Usually non existent]
 * 0x18: Always 0xFFFFFFFF (32-bit)
 * 0x1C: IPL RAM Load Address (32-bit)
-* 0x20: Alternate Tracks List
+* 0x20: Alternate Tracks List (Begins with Head 0 Zone 0)
 
 **Disk Type:**  
 0x1T:  
