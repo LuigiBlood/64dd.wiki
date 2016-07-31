@@ -91,7 +91,7 @@ Full of 0xFF, except the last 208 bytes, made of 0x4E. (READ ERROR happens)
 If read is successful, disk is considered development.
 
 ## Disk ID
-* 0x00 - ID code `[ASCII] (4 bytes)`
+* 0x00 - Game ID code `[ASCII] (4 bytes)`
 * 0x04 - Version `[BCD] (1 byte)`
 * 0x05 - Disk Number `[BCD] (1 byte)`
 * 0x06 - RAM Use `(1 byte)`
