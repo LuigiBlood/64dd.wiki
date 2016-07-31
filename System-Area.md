@@ -1,4 +1,4 @@
-# System Area Map #
+# System Area Map
 * **Retail Disk (Grey) - 232 bytes sector size**
  * LBA 0-1: System Data
  * LBA 2-3: [READ ERROR]
@@ -22,7 +22,7 @@
  * LBA 14-15: Disk ID [232 bytes sector size]
  * LBA 16-23: [READ ERROR] [232 bytes sector size]
 
-# Retail System Data #
+## Retail System Data
 * 0x00: Country (32-bit)
  * ***E848D316*** - Japanese
  * ***2263EE56*** - USA?
@@ -54,7 +54,7 @@
 * 0xE4: RAM Area LBA End (16-bit) [Base LBA = 24]
 * 0xE8: Always 0xFFFF (16-bit)
 
-# Development System Data #
+## Development System Data
 * 0x00: Always 0x00000000 (32-bit)
 * 0x04: Always 0x10 (8-bit)
 * 0x05: Disk Type (8-bit)
@@ -87,3 +87,16 @@
 **Development Disk Detection Check:**  
 Full of 0xFF, except the last 208 bytes, made of 0x4E. (READ ERROR happens)  
 If read is successful, disk is considered development.
+
+## Disk ID
+* 0x00 - ID code [ASCII] (4 bytes)
+* 0x04 - Version [BCD] (1 byte)
+* 0x05 - Disk Number [BCD] (1 byte)
+* 0x06 - RAM Use (1 byte)
+ * `0x00` Does not use MFS
+ * `0x01` Does use MFS
+* 0x07 - Disk Use (1 byte)
+* 0x08 - Factory Line Number [BCD] (8 bytes)
+* 0x10 - Production Time [BCD] (8 bytes)
+* 0x18 - Company Code [ASCII] (2 bytes)
+* 0x1A - Free Area (6 bytes)
