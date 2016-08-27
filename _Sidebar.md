@@ -1,8 +1,9 @@
-# 64DD I/O
+# 64DD Hardware
 * [[Memory Map]]
 * [[Commands]]
 * [[Registers]]
 * [[Micro Sequencer]]
+* [[CIC]]
 
 # Disk
 * [[Disk Format (SDK)]]
