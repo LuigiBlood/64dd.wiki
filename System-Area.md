@@ -27,7 +27,7 @@ _Some of the Read Errors still outputs data similar to the other kind of disk._
 ## Retail System Data
 * 0x00: Region (32-bit)
  * ***E848D316*** - Japanese
- * ***2263EE56*** - USA?
+ * ***2263EE56*** - USA
 * 0x04: Always 0x10 (8-bit)
 * 0x05: Disk Type (8-bit)
 * 0x06: IPL LBA 0 Number of blocks to load (16-bit)
