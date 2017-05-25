@@ -1,0 +1,36 @@
+# Read
+## AFE00000 (Status?)
+    0000000I IIIIIIII 00000CC0 0T000000
+    
+    C = Unknown
+    T = Test Check (each must be 1)
+    I = Video Intensity? (if less than 0x10, consider there's no video)
+
+## AFE00004
+    0T000000 00TT00T0 00D0C000 00000000
+    
+    T = Test Check (each must be 1)
+    C = Unknown
+    D = Unknown
+
+## AFE00008
+    Unknown
+
+## AFE00100
+    Unknown
+
+## AFE00180
+    Unknown
+
+## AFE00200 (Image Data)
+    0x38C00 bytes.
+    Format Unknown (Paint Studio checks 3 bytes at a time and looks up to a color table)
+
+# Write
+## AFE00000 (Command)
+    0x00000060 = ???
+    0x000000B0 = Request Image (Sends CART Interrupt when ready)
+    0x000001B0 = Request Image (Sends CART Interrupt when ready)
+    0x000000E0 = ???
+    0x000000F0 = Terminate? CART Interrupt acknowledged?
+    0x000001F0 = Terminate? CART Interrupt acknowledged?
