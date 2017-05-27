@@ -1,5 +1,5 @@
 ## * Commands (ASIC_CMD) *
-If the commands ends with 0001, a disk is needed.
+If the command ends with 0001, a disk is needed.
 It's actually ignored by the 64DD, but it's there.
 
 Notice also that when each command are done, MECHA_INT is issued.
@@ -53,11 +53,12 @@ Notice also that when each command are done, MECHA_INT is issued.
     ASIC_CMD << 0x000C0000  
     ASIC_DATA >> 0xSSSS0000 (SSSS = Status)  
     Bitmask & Sense Code:
-    - `00010000` DIAGNOSTIC_FAILURE
-    - `00020000` NO_REFERENCE_POSITION_FOUND
-    - `00040000` DRIVE_NOT_READY
-    - `00080000` NO_SEEK_COMPLETE
-    - `00200000` INCOMPATIBLE_MEDIUM
+    - `00010000` Self-Diagnostic Error (DIAGNOSTIC_FAILURE - Error 02)
+    - `00020000` Not Good Servo Information Read (NO_REFERENCE_POSITION_FOUND - Error 24)
+    - `00040000` Not Good Index Gap (DRIVE_NOT_READY - Error 01)
+    - `00080000` Timeout (NO_SEEK_COMPLETE - Error 21)
+    - `00100000` Undefined Command (DEVICE_COMMUNICATION_FAILURE - Error 41)
+    - `00200000` Data out of range (INCOMPATIBLE_MEDIUM - Error 11)
     - Every other bit does DEVICE_COMMUNICATION_FAILURE sense code.
 
 - Standby  
