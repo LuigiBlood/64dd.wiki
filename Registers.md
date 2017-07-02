@@ -109,6 +109,8 @@ Returns what was written to it.
     - ???                  (0x20000000)  
     - ???                  (0x10000000)
 
+Every other bit are ignored.
+
 ## Current Sector
 `(0x0500051C: ASIC_CUR_SECTOR)`  
 Tells the current sector in the track, but also the Index Lock (0x60000000).
