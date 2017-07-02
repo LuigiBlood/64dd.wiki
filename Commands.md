@@ -101,6 +101,12 @@ Notice also that when each command are done, MECHA_INT is issued.
                  0x00000000 (if LEO_MOTOR_BREAK is NOT supported)  
                  0x00030000 (???)
 
-- Unknown Commands  
-    ASIC_CMD << 0x001C0000 (Returns something)  
-    ASIC_CMD << 0x001D0000 (Returns 0)
+- Read Unknown RAM  
+    ASIC_DATA << 0xOO00000 (OO = Offset)  
+    ASIC_CMD << 0x001C0000  
+    ASIC_DATA >> 0xOODD0000 (OO = Offset, DD = Data)
+
+- Write Unknown RAM  
+    ASIC_DATA << 0xOODD0000 (OO = Offset, DD = Data)  
+    ASIC_CMD << 0x001D0000  
+    ASIC_DATA >> 0x00000000
