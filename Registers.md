@@ -94,13 +94,20 @@ This is where you send Buffer Manager Control bits, as well as the Sector number
 
 ## Micro Sequencer Status
 `(0x05000518: ASIC_SEQ_STATUS)`  
-Unknown.
+Returns what was written to it.
+
+    - MSEQ Interrupt Mask  (0x80000000)
+    - MSEQ Enable          (0x40000000)  
+    - ???                  (0x20000000)  
+    - ???                  (0x10000000)
 
 ## Micro Sequencer Control
 `(0x05000518: ASIC_SEQ_CTL)`  
 
     - MSEQ Interrupt Mask  (0x80000000)
-    - MSEQ Enable          (0x40000000)
+    - MSEQ Enable          (0x40000000)  
+    - ???                  (0x20000000)  
+    - ???                  (0x10000000)
 
 ## Current Sector
 `(0x0500051C: ASIC_CUR_SECTOR)`  
