@@ -101,12 +101,12 @@ Notice also that when each command are done, MECHA_INT is issued.
                  0x00000000 (if LEO_MOTOR_BREAK is NOT supported)  
                  0x00030000 (???)
 
-- Read Unknown RAM  
+- Read Calibration Data
     ASIC_DATA << 0xOO00000 (OO = Offset)  
     ASIC_CMD << 0x001C0000  
     ASIC_DATA >> 0xOODD0000 (OO = Offset, DD = Data)
 
-- Write Unknown RAM  
+- Write Calibration Data
     ASIC_DATA << 0xOODD0000 (OO = Offset, DD = Data)  
     ASIC_CMD << 0x001D0000  
     ASIC_DATA >> 0x00000000
