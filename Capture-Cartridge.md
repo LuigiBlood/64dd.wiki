@@ -28,7 +28,8 @@
     Byte 0: ???
     Byte 1: Used for Grayscale Intensity
     
-    Format Unknown (Paint Studio checks 3 bytes at a time and looks up to a color table)
+    Format Unknown
+    Conversion Process uses Byte 0, Byte 1 and the next Byte 0 to calculate color
 
 # Write
 ## AFE00000 (Command)
