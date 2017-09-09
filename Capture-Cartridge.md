@@ -23,7 +23,7 @@
     Unknown
 
 ## AFE00200 (Image Data)
-    0x38C00 bytes.
+    0x38C00 bytes. (4 bytes per pixel?)
     Format Unknown (Paint Studio checks 3 bytes at a time and looks up to a color table)
 
 # Write
