@@ -23,7 +23,11 @@
     Unknown
 
 ## AFE00200 (Image Data)
-    0x38C00 bytes. (2 bytes per pixel?)
+    0x38C00 bytes
+    
+    Byte 0: ???
+    Byte 1: Used for Grayscale Intensity
+    
     Format Unknown (Paint Studio checks 3 bytes at a time and looks up to a color table)
 
 # Write
