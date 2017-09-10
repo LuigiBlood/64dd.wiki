@@ -22,7 +22,8 @@
 ## AFE00180
     Unknown
 
-## AFE00200 (Image Data)
+## AFE00200 (Data Output)
+### Image Data
     0x38C00 bytes
     
     Byte 0: ???
@@ -30,6 +31,9 @@
     
     Format Unknown
     Conversion Process uses Byte 0, Byte 1 and the next Byte 0 to calculate color
+
+### Audio Data
+    0x200 bytes
 
 # Write
 ## AFE00000 (Command)
