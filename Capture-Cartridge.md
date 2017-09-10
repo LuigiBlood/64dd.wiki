@@ -33,6 +33,13 @@
     Conversion Process uses Byte 0, Byte 1 and the next Byte 0 to calculate color
 
 ### Audio Data
+    AFE00400 - 0x600
+    AFE00600 - 0x400
+    AFE00800 - 0x200
+    
+    Signed 16-bit Wave Data
+
+### ??? Data
     0x200 bytes
 
 # Write
