@@ -36,9 +36,10 @@
     0x00000060 = ???
     0x000001A8 = ???
     0x000001AC = ??? (At boot)
+    0x200001AC = ??? (At boot)
     0x000000B0 = Request Image (Sends CART Interrupt when ready)
     0x000001B8 = Request Audio? (Sends CART Interrupt when ready?)
-    0x000001BC = Request Something?
+    0x200001BC = Request Something?
     0x000008B0 = Request Image (Sends CART Interrupt when ready)
     0x000000E0 = ???
     0x000001E0 = ???
