@@ -33,6 +33,23 @@
 
 # Write
 ## AFE00000 (Command)
+    Bit Mapping:
+    00000000 00000000 00000000 CCCCWWWW
+
+    CCCC = Command
+           6 = ?
+           A = Deinit?
+           B = Request?
+           E = Init?
+           F = Stop?
+
+    WWWW = Control
+           0 = RCA NTSC Video
+           4 = RCA Audio
+           8 = Mic In Jack
+           C = ??? (At boot)
+
+Exemples:
     0x00000060 = ???
     0x000001A8 = ???
     0x000001AC = ??? (At boot)
