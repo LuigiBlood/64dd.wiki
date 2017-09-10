@@ -42,7 +42,7 @@
     0x80 = Middle
     0xFF = Positive Max
     
-    Frequency Unknown yet
+    Talent Studio saves 6144 samples for 1 second
 
 ### ??? Data
     0x200 bytes
