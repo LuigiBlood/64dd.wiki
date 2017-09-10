@@ -67,3 +67,7 @@
     0x000000F0 = Terminate? CART Interrupt acknowledged?
     0x000001F8 = Terminate? CART Interrupt acknowledged?
     0x000008F0 = Terminate? CART Interrupt acknowledged?
+
+## AFE00004 (Unknown)
+
+## AFE00100 (Unknown)
