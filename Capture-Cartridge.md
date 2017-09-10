@@ -37,7 +37,12 @@
     AFE00600 - 0x400
     AFE00800 - 0x200
     
-    Signed 16-bit Wave Data
+    Unsigned(?) 8-bit PCM
+    0x00 = Negative Max
+    0x80 = Middle
+    0xFF = Positive Max
+    
+    Frequency Unknown yet
 
 ### ??? Data
     0x200 bytes
