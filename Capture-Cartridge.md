@@ -2,7 +2,7 @@
 ## AFE00000 (Status?)
     0000000I IIIIIIII 00000CC0 0T000000
     
-    C = Unknown
+    C = Error?
     T = Test Check (each must be 1)
     I = Video Intensity? (if less than 0x10, consider there's no video)
 
