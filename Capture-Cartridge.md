@@ -35,7 +35,11 @@
 ## AFE00000 (Command)
     0x00000060 = ???
     0x000000B0 = Request Image (Sends CART Interrupt when ready)
-    0x000001B0 = Request Image (Sends CART Interrupt when ready)
+    0x000001B8 = Request Audio? (Sends CART Interrupt when ready?)
+    0x000008B0 = Request Image (Sends CART Interrupt when ready)
     0x000000E0 = ???
+    0x000001E0 = ???
+    0x000001E8 = ???
     0x000000F0 = Terminate? CART Interrupt acknowledged?
-    0x000001F0 = Terminate? CART Interrupt acknowledged?
+    0x000001F8 = Terminate? CART Interrupt acknowledged?
+    0x000008F0 = Terminate? CART Interrupt acknowledged?
