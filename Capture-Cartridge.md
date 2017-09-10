@@ -37,12 +37,10 @@
     AFE00600 - 0x400
     AFE00800 - 0x200
     
-    Unsigned(?) 8-bit PCM
+    Unsigned 8-bit PCM, 14000 Hz
     0x00 = Negative Max
     0x80 = Middle
     0xFF = Positive Max
-    
-    Talent Studio saves 6144 samples for 1 second
 
 ### ??? Data
     0x200 bytes
