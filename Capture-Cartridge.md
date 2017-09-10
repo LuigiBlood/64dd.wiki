@@ -34,7 +34,7 @@
 # Write
 ## AFE00000 (Command)
     Bit Mapping:
-    00000000 00000000 00000000 CCCCWWWW
+    00000000 00000000 00000000 CCCCDDDD
 
     CCCC = Command
            6 = ?
@@ -43,11 +43,11 @@
            E = Init?
            F = Stop?
 
-    WWWW = Control
+    DDDD = Device
            0 = RCA NTSC Video
            4 = RCA Audio
            8 = Mic In Jack
-           C = ??? (At boot)
+           C = Both Audio? (At boot)
 
     Everything else is unknown
 
