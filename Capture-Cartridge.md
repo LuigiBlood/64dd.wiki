@@ -49,7 +49,10 @@
            8 = Mic In Jack
            C = ??? (At boot)
 
-Exemples:
+    Everything else is unknown
+
+### Exemples:
+
     0x00000060 = ???
     0x000001A8 = ???
     0x000001AC = ??? (At boot)
