@@ -41,6 +41,8 @@
     0x00 = Negative Max
     0x80 = Middle
     0xFF = Positive Max
+    
+    After two interrupts, Talent Studio DMAs from the cartridge.
 
 ### ??? Data
     0x200 bytes
