@@ -24,7 +24,7 @@
 
 ## AFE00200 (Data Output)
 ### Image Data
-    0x38C00 bytes
+    0x38C00 bytes, 512 x 227 resolution?
     
     Byte 0: ???
     Byte 1: Used for Grayscale Intensity
