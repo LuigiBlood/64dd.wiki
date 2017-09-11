@@ -53,7 +53,7 @@
     00000000 00000000 00000000 CCCCDDDD
 
     CCCC = Command
-           6 = ?
+           6 = Reset?
            A = Deinit?
            B = Request?
            E = Init?
@@ -63,7 +63,7 @@
            0 = RCA NTSC Video
            4 = RCA Audio
            8 = Mic In Jack
-           C = Both Audio? (At boot)
+           C = ??? (At boot)
 
     Everything else is unknown
 
