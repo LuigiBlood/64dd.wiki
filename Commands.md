@@ -46,7 +46,7 @@ Notice also that when each command are done, MECHA_INT is issued.
     ASIC_DATA >> 0x????0000
 
 - Set Disk Type  
-    ASIC_DATA << 0xTTTT0000 (TTTT = Disk Type)  
+    ASIC_DATA << 0x000T0000 (T = Disk Type, rest is ignored)  
     ASIC_CMD << 0x000B0001
 
 - Request Status  
