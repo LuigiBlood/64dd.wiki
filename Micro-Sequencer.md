@@ -40,6 +40,12 @@ There are different versions of them:
     0030: 00 00 00 00 - 00 00 00 00 - 00 00 00 00 - 04 0F 00 00 
 
 ## Data Documentation
+    CC NW AA AA
+    CC = Command?
+    N = Next Command (under condition)
+    W = Next Command
+    AA AA = Data
+
 0x12: Sector Size - 1
 
 And for some reason the 04 (at 0x003C) changes into a 00 like the IPL.
