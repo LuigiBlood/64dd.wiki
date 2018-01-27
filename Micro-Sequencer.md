@@ -40,8 +40,14 @@ There are different versions of them:
     0030: 00 00 00 00 - 00 00 00 00 - 00 00 00 00 - 04 0F 00 00 
 
 ## Data Documentation
-    CC NW AA AA
-    CC = Command?
+    TC NW AA AA
+    
+    T = Type? (4 bit = RWFS)
+            R = Read?
+            W = Write?
+            F = Unknown (Force?)
+            S = Unknown
+    C = Command?
     N = Next Command (under condition)
     W = Next Command
     AA AA = Data
