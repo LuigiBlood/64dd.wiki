@@ -48,6 +48,11 @@ There are different versions of them:
             F = Unknown (Force?)
             S = Unknown
     C = Command?
+            0 = ???
+            1 = Repeat? (Arguments: Repeat, Number of user sectors)
+                        (If none: uses register data?)
+            2 = ???
+            8 = Buffer Copy
     N = Next Command (under condition)
     W = Next Command
     AA AA = Data
