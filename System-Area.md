@@ -2,7 +2,7 @@
 * **Retail Disk (Grey) - 232 bytes sector size**
   * LBA 0-1: System Data
   * LBA 2-3: [READ ERROR]
-  * LBA 4-5: Dummy System Data
+  * LBA 4-5: Initial System Data Formatting
   * LBA 6-7: Unknown Data
   * LBA 8-9: System Data
   * LBA 10-11: [READ ERROR]
@@ -13,7 +13,7 @@
 * **Development Disk (Blue) - 192 bytes sector size**
   * LBA 0-1: [READ ERROR]
   * LBA 2-3: System Data
-  * LBA 4-5: Dummy System Data
+  * LBA 4-5: Initial System Data Formatting
   * LBA 6-7: Unknown Data
   * LBA 8-9: [READ ERROR]
   * LBA 10-11: System Data
