@@ -7,7 +7,7 @@
 
 # Disk
 * [[Disk Format (SDK)]]
-* [[Disk Format (Physical)]]
+* [[Formatting Process]]
 * [[System Area]]
 
 # Emulation
