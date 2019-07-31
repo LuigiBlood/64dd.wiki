@@ -3,10 +3,26 @@ Master disk output format of the official N64 SDK produced with n64mdisk.
 
  * Offset 0x000: System Data (Equivalent to LBA 0 / 2)
  * Offset 0x100: Disk ID (Equivalent to LBA 14 / 15)
- * Offset 0x1E8: Disk Destination Code (00 = Japan, 01 = USA, 02 = EUROPE)
- * Offset 0x200: User Area (ROM and RAM)
+ * Offset 0x1E8: Disk Destination Code
+ * Offset 0x200
+  * User ROM Area (Padded with 0xFF to fit the exact LBA byte size)
+  * User RAM Area (Padded with 0xFF to fit the exact LBA byte size)
 
 Note that all disk formatting specific data is zeroed out.
+
+### Disk Destination Code
+ * 00 = JAPAN
+ * 01 = NOA
+ * 02 = EUROPE
+ * 03 = EUROPE (NOTH)
+ * 06 = EUROPE (FRANCE)
+ * 07 = HOLLAND
+ * 08 = SPAIN
+ * 09 = GERMANY
+ * 0A = ITARY
+ * 0B = CHINA
+ * 0D = KOREA
+ * 0F = CANADA
 
 ## *.ndd format
 Contains all User Data that the SDK can get, including System Area. (not physical order dump)
