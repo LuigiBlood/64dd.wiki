@@ -9,7 +9,7 @@ Master disk output format of the official N64 SDK produced with n64mdisk.
    * User RAM Area _(Padded with 0xFF to fit the exact LBA byte size)_
 
 ### Details
-**Note that all disk formatting specific data is zeroed out** and that everything before the user data is padded with 0x00.
+**Note that all disk formatting specific data is zeroed out** and that everything before the user data is padded with 0x00. The only supplied system data are the disk type, Initial load block amount, IPL Load Address, and LBA boundaries.
 
 This master disk file being as small as possible also means **all unnecessary data are not present** unlike a fully dumped disk.
 
