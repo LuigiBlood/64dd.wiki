@@ -8,7 +8,7 @@ What's coming up in this page are mostly advices from me on how to do GOOD 64DD 
  * Retail Japan, Retail US and Development Disk Drives must be handled seperately. Also Disk Drive region detection may infinite loop if the expected region is wrong, without a message. This may get confusing for users.
    * We could auto-select the retail drive region, but it could also depend on the disk image.
  * **There are special cases for disk image formats**, please read the [[Disk Image Formats]] page and keep these in mind:
-   * For *.ndd Disk Image Format: It is possible to detect a retail / development disk because of the sector size for the main system data being different in between. Because it is a repeated pattern, it can be detected easily.
-   * For *.d64 Master Disk Images: Because there's no formatting data included, the emulator must add it by itself. It is not possible to detect retail or development purposes.
+   * **For .ndd Disk Image Format**: It is possible to detect a retail / development disk because of the sector size for the main system data being different in between. Because it is a repeated pattern, it can be detected easily.
+   * **For .d64 Master Disk Images**: Because there's no formatting data included, the emulator must add it by itself. It is not possible to detect retail or development purposes.
      * We could also use the LBA area boundaries to output errors for blocks not meant to be read.
-   * For MAME Disk Image Format: This uses really few calculations because of the blocks being in physical order. The ordering makes it really hard for modding, so this is not a popular format.
+   * **For MAME Disk Image Format**: This uses really few calculations because of the blocks being in physical order. The ordering makes it really hard for modding, so this is not a popular format.
