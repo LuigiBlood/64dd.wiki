@@ -1,9 +1,10 @@
 ## *.d64 format
-Output format of the official N64 SDK.
+Master disk output format of the official N64 SDK produced with n64mdisk.
 
- * LBA 0 Sector 0 - System Data (232 bytes padded to 256 with 0x00s)
- * LBA 14 Sector 0 - Disk ID (232 bytes padded to 256 with 0x00s)
- * User Area (ROM and RAM)
+ * Offset 0x000: System Data (Equivalent to LBA 0 / 2)
+ * Offset 0x100: Disk ID (Equivalent to LBA 14 / 15)
+ * Offset 0x1E8: Disk Region Byte (00 = Japan, 01 = US)
+ * Offset 0x200: User Area (ROM and RAM)
 
 ## *.ndd format
-Contains all User Data that the SDK can get, including System Area. (not physical dump)
+Contains all User Data that the SDK can get, including System Area. (not physical order dump)
