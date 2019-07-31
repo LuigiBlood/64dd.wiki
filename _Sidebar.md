@@ -12,7 +12,7 @@
 
 # Emulation
 * [[Emulation Info]]
-* [[Disk Dump Format]]
+* [[Disk Image Formats]]
 
 # Cartridges
 * [[Capture Cartridge]]
