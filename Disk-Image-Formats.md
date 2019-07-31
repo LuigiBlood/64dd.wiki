@@ -1,5 +1,7 @@
-## *.d64 format
-This is the master disk output format of the official N64 SDK produced with n64mdisk.
+## *.d64 image format
+This is the master disk output format produced with **n64mdisk** from the official N64 Software Development Kit.
+
+_Not to be confused with *.d64 floppy disk image format commonly used for Commodore 64 emulation._
 
  * Offset 0x000: System Data (Equivalent to LBA 0 / 2)
  * Offset 0x100: Disk ID (Equivalent to LBA 14 / 15)
@@ -11,7 +13,7 @@ This is the master disk output format of the official N64 SDK produced with n64m
 ### Details
  * **Please note that all disk formatting specific data is zeroed out** and that everything before the user data is padded with 0x00. The only supplied system data are the disk type, Initial load block amount, IPL Load Address, and LBA boundaries.
 
-   * **The disk formatting data is supplied by the disk and is used when written to disk.** See System Area page for more information.
+   * **The disk formatting data is supplied by the disk (LBA 4 & 5) and is used when written to disk.** See System Area page for more information.
 
  * This master disk file being as small as possible also means **all unnecessary data are not present** unlike a fully dumped disk.
 
@@ -35,8 +37,13 @@ These are all Destination Codes recognized by n64mdisk.
  * 10 = BRAZIL
  * 11 = AUSTRALIA
 
-## *.ndd format
+## *.ndd image format (64DD Disk Dumper)
 This image format comes from 64DD Disk Dumper for the 64drive:
 **It is made of contiguous blocks from LBA 0 to 4315 (System Area LBAs included).**
 
 This does not contain error correction, nor can it tell which blocks are bad (aside from disk formatting data on retail disks). It is a pure logical disk dump, not in physical order.
+
+## MAME image format
+This format was made for purposes of 64DD emulation on MAME by @Happy-yppaH. **It is the only format with physical block ordering**, for easier addressing for emulation, as it avoids any Physical Track/LBA conversion.
+
+It is possible to convert *.ndd files to this format using ddconvert (https://github.com/Happy-yappH/ddconvert), and backward conversion via ddconvert_back (https://github.com/LuigiBlood/ddconvert_back).
