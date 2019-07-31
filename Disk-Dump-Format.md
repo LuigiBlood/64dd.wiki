@@ -8,9 +8,16 @@ Master disk output format of the official N64 SDK produced with n64mdisk.
    * User ROM Area _(Padded with 0xFF to fit the exact LBA byte size)_
    * User RAM Area _(Padded with 0xFF to fit the exact LBA byte size)_
 
-Note that all disk formatting specific data is zeroed out.
+### Details
+**Note that all disk formatting specific data is zeroed out** and that everything before the user data is padded with 0x00.
+
+This master disk file being as small as possible also means **all unnecessary data are not present** unlike a fully dumped disk.
+
+**Therefore you have to calculate the size of the User ROM Area using the supplied ROM Area LBA End information in the System Data at offset 0xE0 to find the User RAM Area.**
 
 ### Disk Destination Code
+These are all Destination Codes recognized by n64mdisk.
+
  * 00 = JAPAN
  * 01 = NOA
  * 02 = EUROPE
