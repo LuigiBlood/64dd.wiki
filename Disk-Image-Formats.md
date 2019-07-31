@@ -1,0 +1,42 @@
+## *.d64 format
+This is the master disk output format of the official N64 SDK produced with n64mdisk.
+
+ * Offset 0x000: System Data (Equivalent to LBA 0 / 2)
+ * Offset 0x100: Disk ID (Equivalent to LBA 14 / 15)
+ * Offset 0x1E8: Disk Destination Code
+ * Offset 0x200:
+   * User ROM Area _(Padded with 0xFF to fit the exact LBA byte size)_
+   * User RAM Area _(Padded with 0xFF to fit the exact LBA byte size)_
+
+### Details
+ * **Please note that all disk formatting specific data is zeroed out** and that everything before the user data is padded with 0x00. The only supplied system data are the disk type, Initial load block amount, IPL Load Address, and LBA boundaries.
+
+   * **The disk formatting data is supplied by the disk and is used when written to disk.** See System Area page for more information.
+
+ * This master disk file being as small as possible also means **all unnecessary data are not present** unlike a fully dumped disk.
+
+   * **Therefore, to find the User RAM Area, you have to calculate the size of the User ROM Area using the supplied ROM Area LBA End information in the System Data at offset 0xE0.**
+
+### Disk Destination Code
+These are all Destination Codes recognized by n64mdisk.
+
+ * 00 = JAPAN
+ * 01 = NOA
+ * 02 = EUROPE
+ * 03 = EUROPE (NOTH)
+ * 06 = EUROPE (FRANCE)
+ * 07 = HOLLAND
+ * 08 = SPAIN
+ * 09 = GERMANY
+ * 0A = ITARY
+ * 0B = CHINA
+ * 0D = KOREA
+ * 0F = CANADA
+ * 10 = BRAZIL
+ * 11 = AUSTRALIA
+
+## *.ndd format
+This image format comes from 64DD Disk Dumper for the 64drive:
+**It is made of contiguous blocks from LBA 0 to 4315 (System Area LBAs included).**
+
+This does not contain error correction, nor can it tell which blocks are bad (aside from disk formatting data on retail disks). It is a pure logical disk dump, not in physical order.
