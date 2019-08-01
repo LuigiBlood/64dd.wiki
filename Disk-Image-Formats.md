@@ -7,8 +7,8 @@ _Not to be confused with *.d64 floppy disk image format commonly used for Commod
  * Offset 0x100: Disk ID (Equivalent to LBA 14 / 15)
  * Offset 0x1E8: Disk Destination Code
  * Offset 0x200:
-   * User ROM Area _(Padded with 0xFF to fit the exact LBA byte size)_
-   * User RAM Area _(Padded with 0xFF to fit the exact LBA byte size)_
+   * User ROM Area _(Padded with 0xFF to fit the exact LBA block byte size)_
+   * User RAM Area _(Padded with 0xFF to fit the exact LBA block byte size)_
 
 ### Details
  * **Please note that all disk formatting specific data is zeroed out** and that everything before the user data is padded with 0x00. The only supplied system data are the disk type, Initial load block amount, IPL Load Address, and LBA boundaries.
