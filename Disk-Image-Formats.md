@@ -39,9 +39,9 @@ These are all Destination Codes recognized by n64mdisk.
 
 ## *.ndd image format (64DD Disk Dumper)
 This image format comes from 64DD Disk Dumper for the 64drive:
-**It is made of contiguous blocks from LBA 0 to 4315 (System Area LBAs included).**
+**It is made of contiguous user blocks from LBA 0 to 4315 (System Area LBAs included).**
 
-This does not contain error correction, nor can it tell which blocks are bad (aside from disk formatting data on retail disks). It is a pure logical disk dump, not in physical order.
+This does not contain error correction data, nor can it tell which blocks are bad (aside from disk formatting data on retail disks). It is a pure logical disk dump, not in physical order.
 
 ## MAME image format
 This format was made for purposes of 64DD emulation on MAME by @Happy-yppaH. **It is the only format with physical block ordering**, for easier addressing for emulation, as it avoids any Physical Track/LBA conversion.
