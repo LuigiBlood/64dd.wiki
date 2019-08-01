@@ -10,7 +10,7 @@ The formatting process of leowrite (via DD64.DRV) uses LBA 4 which contains the 
    * Offset 0x1C [32bit]: IPL Load RAM Address
    * Offset 0xE0 [16bit]: ROM Area LBA End **(Retail Disk only)**
    * Offset 0xE2 [16bit]: RAM Area LBA Start **(Retail Disk only)**
-   * Offset 0xE4 [16bit]: ROM Area LBA End **(Retail Disk only)**
+   * Offset 0xE4 [16bit]: RAM Area LBA End **(Retail Disk only)**
  * Write the updated system data buffer into these LBAs:
    * Retail Disk - LBA 0, 1, 8, 9
    * Development Disk - LBA 2, 3, 10, 11
