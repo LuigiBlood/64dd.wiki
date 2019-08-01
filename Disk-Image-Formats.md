@@ -41,13 +41,14 @@ These are all Destination Codes recognized by n64mdisk.
 This image format comes from 64DD Disk Dumper for the 64drive:
 **It is made of contiguous user blocks from LBA 0 to 4315 (System Area LBAs included).**
 
-This does not contain error correction data, nor can it tell which blocks are bad (aside from disk LBA formatting data on retail disks). It is a pure logical disk dump, not in physical order.
-
-Unlike the *.d64 format, the file size is constant: `0x3DEC800` bytes.
+### Details
+ * **This does not contain error correction data, nor can it tell which blocks are bad** (aside from disk LBA formatting data on retail disks). It is a pure logical disk dump, not in physical order.
+ * Because **dumped blocks are always initialized with 00s**, development disk dumps will have LBA blocks 0 to 11 included to be shorter, padded with 00s to match the regular retail block size.
+ * Unlike the *.d64 format, **the file size is constant**: `0x3DEC800` bytes.
 
 ## MAME image format
 This format was made for purposes of 64DD emulation on MAME by @Happy-yppaH. **It is the only format with physical block ordering**, for easier addressing for emulation, as it avoids any Physical Track/LBA conversion.
 
-It is possible to convert *.ndd files to this format using ddconvert (https://github.com/Happy-yappH/ddconvert), and backward conversion via ddconvert_back (https://github.com/LuigiBlood/ddconvert_back).
-
-The filesize is also constant: `0x435B0C0` bytes.
+### Details
+ * **It is possible to convert** *.ndd files to this format using ddconvert (https://github.com/Happy-yappH/ddconvert), and backward conversion via ddconvert_back (https://github.com/LuigiBlood/ddconvert_back).
+ * **The filesize is also constant**: `0x435B0C0` bytes.
