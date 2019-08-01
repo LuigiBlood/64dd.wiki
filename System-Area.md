@@ -31,7 +31,7 @@ _Some of the Read Errors still outputs data similar to the other kind of disk._
 * 0x04: Always 0x10 (8-bit)
 * 0x05: Disk Type (8-bit)
 * 0x06: IPL LBA 0 Number of blocks to load (16-bit)
-* 0x08: 8-bit Offsets to list of alternate tracks [Base Offset = 0x20]
+* 0x08: 8-bit Offsets to list of Defect Tracks [Base Offset = 0x20]
   * 0x08: Head 0 Zone 1
   * 0x09: Head 0 Zone 2
   * 0x0A: Head 0 Zone 3
@@ -50,7 +50,7 @@ _Some of the Read Errors still outputs data similar to the other kind of disk._
 * 0x17: Offset to Area Mapping (8-bit) [Base Offset = 0x20] [Usually to 0xE0]
 * 0x18: Always 0xFFFFFFFF (32-bit)
 * 0x1C: IPL RAM Load Address (32-bit)
-* 0x20: Alternate Tracks List (Begins with Head 0 Zone 0)
+* 0x20: Defect Tracks List (Begins with Head 0 Zone 0)
 * 0xE0: ROM Area LBA End (16-bit) [Base LBA = 24]
 * 0xE2: RAM Area LBA Start (16-bit) [Base LBA = 24]
 * 0xE4: RAM Area LBA End (16-bit) [Base LBA = 24]
@@ -61,7 +61,7 @@ _Some of the Read Errors still outputs data similar to the other kind of disk._
 * 0x04: Always 0x10 (8-bit)
 * 0x05: Disk Type (8-bit)
 * 0x06: IPL LBA 0 Number of blocks to load (16-bit)
-* 0x08: 8-bit Offsets to list of alternate tracks [Base Offset = 0x20]
+* 0x08: 8-bit Offsets to list of Defect Tracks [Base Offset = 0x20]
   * 0x08: Head 0 Zone 1
   * 0x09: Head 0 Zone 2
   * 0x0A: Head 0 Zone 3
@@ -80,15 +80,16 @@ _Some of the Read Errors still outputs data similar to the other kind of disk._
 * 0x17: Offset to Area Mapping (8-bit) [Base Offset = 0x20] [Usually non existent]
 * 0x18: Always 0xFFFFFFFF (32-bit)
 * 0x1C: IPL RAM Load Address (32-bit)
-* 0x20: Alternate Tracks List (Begins with Head 0 Zone 0)
+* 0x20: Defect Tracks List (Begins with Head 0 Zone 0)
 
 **Disk Type:**  
 0x1T:  
 * T = Disk Type
 
-**Development Disk Detection Check:**  
-Full of 0xFF, except the last 208 bytes, made of 0x4E. (READ ERROR happens)  
-If read is successful, disk is considered development.
+## Disk Formatting 
+
+## Development Disk Detection Check
+If the read is successful, libleo considers it as a development disk, and if it fails, it is considered a retail disk.
 
 ## Disk ID
 * 0x00 - Game ID code `[ASCII] (4 bytes)`
