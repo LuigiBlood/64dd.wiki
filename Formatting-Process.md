@@ -9,7 +9,8 @@ The formatting process of leowrite (via DD64.DRV) uses LBA 4 which contains the 
      * `E848D316` for Japanese Disk
      * `2263EE56` for US Disk
      * `00000000` for Development
-   * Offset 0x05 [08bit]: Disk Type + Format Type (from offset 0x04, which is always the value 0x10)
+   * Offset 0x05 [08bit]: Disk Type + Format Type
+     * Format Type is taken from offset 0x04, which is always the value 0x10.
    * Offset 0x06 [16bit]: IPL Load LBA 0 Block Amount
    * Offset 0x1C [32bit]: IPL Load RAM Address
    * Offset 0xE0 [16bit]: ROM Area LBA End **(Retail Disk only)**
