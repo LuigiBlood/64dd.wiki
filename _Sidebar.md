@@ -6,9 +6,9 @@
 * [[CIC]]
 
 # Disk
-* [[Disk Format (SDK)]]
-* [[Formatting Process]]
+* [[Disk Format (SDK)]] (Outdated)
 * [[System Area]]
+* [[Formatting Process]]
 
 # Emulation
 * [[Emulation Info]]
