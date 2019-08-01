@@ -4,6 +4,7 @@ The formatting process of leowrite (via DD64.DRV) uses LBA 4 which contains the 
 # Process
  * Load LBA 4 into the buffer and add the game specific info to all 85 sectors (size 0xE8 for retail, size 0xC0 for development):
    * Offset 0x00 [32bit]: Disk Region **(Retail Disk only)**
+     * `E848D316` for Japanese Disk, `2263EE56` for US Disk
    * Offset 0x05 [08bit]: Disk Type + Format Type (from offset 0x04, which is always the value 0x10)
    * Offset 0x06 [16bit]: IPL Load LBA 0 Block Amount
    * Offset 0x1C [32bit]: IPL Load Address
