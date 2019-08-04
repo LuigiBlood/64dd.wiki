@@ -19,6 +19,8 @@ _Not to be confused with *.d64 floppy disk image format commonly used for Commod
 
    * **Therefore, to find the User RAM Area, you have to calculate the size of the User ROM Area using the supplied ROM Area LBA End information in the System Data at offset 0xE0.**
 
+ * You should be able to calculate the filesize using solely the LBA Area ROM and RAM information and verify the file.
+
 ### Disk Destination Code
 These are all Destination Codes recognized by n64mdisk.
 
