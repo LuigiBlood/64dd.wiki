@@ -23,7 +23,8 @@ Notice also that when each command are finished, MECHA_INT is issued.
     `ASIC_DATA << 0xHTTT0000` (Replace TTT with Track number; H with Head number [0-1])  
     `ASIC_CMD  << 0x00020001`
 
-- **Recalibration** (?)  
+- **Recalibration / Rezero ** (?)  
+    This command seems to put every thing to zero?  
     `ASIC_CMD  << 0x00030001`
 
 - **Sleep**  
@@ -32,7 +33,7 @@ Notice also that when each command are finished, MECHA_INT is issued.
     `ASIC_CMD  << 0x00040000`
 
 - **Brake**  
-    This command puts the drive motor on brake (if supported, see Feature Inquiry)
+    This command puts the drive motor on brake (if supported, see Feature Inquiry)  
     `ASIC_DATA << 0x00010000`  
     `ASIC_CMD  << 0x00040000`
 
