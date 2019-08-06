@@ -45,11 +45,11 @@ Notice also that when each command are finished, MECHA_INT is issued.
     `ASIC_CMD  << 0x00070000`
 
 - **Clear Disk Change flag**  
-    This command clears the Disk Change flag.  
+    This command clears the Disk Change flag in ASIC_STATUS.  
     `ASIC_CMD  << 0x00080000`
 
 - **Clear Reset & Disk Change flag**  
-    This command clears the Reset & Disk Change flags.  
+    This command clears the Reset & Disk Change flags in ASIC_STATUS.  
     `ASIC_CMD  << 0x00090000`
 
 - **Read ASIC version**  
