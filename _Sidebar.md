@@ -9,6 +9,7 @@
 * [[Disk Format (SDK)]] (Outdated)
 * [[System Area]]
 * [[Formatting Process]]
+* [[Disk Access Process]]
 
 # Emulation
 * [[Emulation Info]]
