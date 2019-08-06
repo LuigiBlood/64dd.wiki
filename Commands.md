@@ -28,6 +28,12 @@ Notice also that when each command are finished, MECHA_INT is issued.
 
 - **Sleep**  
     This command puts the drive to sleep mode (stopped motor and retracted head).  
+    `ASIC_DATA << 0x00000000`  
+    `ASIC_CMD  << 0x00040000`
+
+- **Brake**  
+    This command puts the drive motor on brake (if supported, see Feature Inquiry)
+    `ASIC_DATA << 0x00010000`  
     `ASIC_CMD  << 0x00040000`
 
 - **Start**  
