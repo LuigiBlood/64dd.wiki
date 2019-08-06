@@ -58,7 +58,7 @@ Notice also that when each command are finished, MECHA_INT is issued.
     `ASIC_DATA >> 0x????0000`
 
 - **Set Disk Type**  
-    This command tells the drive firmware what disk type it is used currently. This effectively changes the way the drive handles write protection.  
+    This command tells the drive firmware what disk type it is used currently. This effectively makes the firmware handle which disk zones should be write protected (and therefore is possible to trick the firmware).  
     `ASIC_DATA << 0x00TT0000` (T = Disk Type)  
     `ASIC_CMD  << 0x000B0001`
 
