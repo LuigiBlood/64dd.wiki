@@ -62,11 +62,11 @@ Notice also that when each command are finished, MECHA_INT is issued.
 - **Read ASIC version**  
     This command returns the ASIC version.  
     `ASIC_CMD  << 0x000A0000`  
-    `ASIC_DATA >> 0x????0000`
+    `ASIC_DATA >> 0x01140000` (Value returned on my retail 64DD)
 
 - **Set Disk Type**  
     This command tells the drive firmware what disk type it is used currently. This effectively makes the firmware handle which disk zones should be write protected (and therefore is possible to trick the firmware).  
-    `ASIC_DATA << 0x00TT0000` (T = Disk Type)  
+    `ASIC_DATA << 0x00TT0000` (TT = Disk Type)  
     `ASIC_CMD  << 0x000B0001`
 
 - **Request Status**  
