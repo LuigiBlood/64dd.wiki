@@ -124,7 +124,7 @@ Notice also that when each command are finished, MECHA_INT is issued.
 
 ### Other
 
-- Set LED Timer  
+- **Set LED Timer**  
     This command sets the way the ACCESS LED blinks.  
     `ASIC_DATA << 0xIIOO0000` (II = LED-ON Time, OO = LED-OFF Time)  
     `ASIC_CMD  << 0x00150000`
@@ -132,9 +132,12 @@ Notice also that when each command are finished, MECHA_INT is issued.
 - **Feature Inquiry**  
     This command returns the features available for the drive.  
     `ASIC_CMD  << 0x001B0000`  
-    `ASIC_DATA >> 0x00010000 (if LEO_MOTOR_BREAK is supported)`  
-    `             0x00000000 (if LEO_MOTOR_BREAK is NOT supported)`  
-    `             0x00030000 (???)`
+    `ASIC_DATA >> 0xXXXX0000`  
+    Bitmask of 0xXXXX0000:  
+    ```
+    0x00010000 (LEO_MOTOR_BREAK support feature)  
+    0x00020000 (unknown feature)
+    ```
 
 - **Read Calibration Data**  
     This command reads from the 1K EEPROM which seems to contain calibration data.  
