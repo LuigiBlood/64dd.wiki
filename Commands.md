@@ -1,58 +1,72 @@
 ## * Commands (ASIC_CMD) *
 If the command ends with 0001, a disk is needed.
-It's actually ignored by the 64DD, but it's there.
+It's actually ignored by the 64DD, but it's there in libleo.
 
-Notice also that when each command are done, MECHA_INT is issued.
+Notice also that when each command are finished, MECHA_INT is issued.
 
 `<<` : Send data to register.  
 `>>` : Returned data.
 
-- No operation  
-    ASIC_CMD << 0x00000000
+### Basic Drive Operations
 
-- Seek (Read)  
-    ASIC_DATA << 0xHTTT0000 (Replace TTT with Track number; H with Head number [0-1])  
-    ASIC_CMD << 0x00010001
+- **No operation**  
+    This command does nothing.  
+    `ASIC_CMD  << 0x00000000`
 
-- Seek (Write)  
-    ASIC_DATA << 0xHTTT0000 (Replace TTT with Track number; H with Head number [0-1])  
-    ASIC_CMD << 0x00020001
+- **Seek (Read)**  
+    This command makes the drive seek for a specific track for the specified head for future reads.  
+    `ASIC_DATA << 0xHTTT0000` (Replace TTT with Track number; H with Head number [0-1])  
+    `ASIC_CMD  << 0x00010001`
 
-- Recalibration (?)  
-    ASIC_CMD << 0x00030001
+- **Seek (Write)**  
+    This command makes the drive seek for a specific track for the specified head for future writes.  
+    `ASIC_DATA << 0xHTTT0000` (Replace TTT with Track number; H with Head number [0-1])  
+    `ASIC_CMD  << 0x00020001`
 
-- Sleep  
-    ASIC_CMD << 0x00040000
+- **Recalibration** (?)  
+    `ASIC_CMD  << 0x00030001`
 
-- Start  
-    ASIC_CMD << 0x00050001
+- **Sleep**  
+    This command puts the drive to sleep mode (stopped motor and retracted head).  
+    `ASIC_CMD  << 0x00040000`
 
-- Set Standby Delay  
-    ASIC_DATA << 0x00SS0000 (Replace SS with seconds)  
-    ASIC_CMD << 0x00060000
+- **Start**  
+    This command puts the drive to active mode (spinning motor and active head).  
+    `ASIC_CMD  << 0x00050001`
 
-- Set Sleep Delay  
-    ASIC_DATA << 0x00SS0000 (Replace SS with seconds)  
-    ASIC_CMD << 0x00070000
+- **Set Standby Delay**  
+    This command sets the delay from active mode (active head) to standby mode (retracted head).  
+    `ASIC_DATA << 0x00SS0000` (Replace SS with seconds)  
+    `ASIC_CMD  << 0x00060000`
 
-- Clear Disk Change flag  
-    ASIC_CMD << 0x00080000
+- **Set Sleep Delay**  
+    This command sets the delay from standby mode (active motor) to sleep mode (motor stops spinning).  
+    `ASIC_DATA << 0x00SS0000` (Replace SS with seconds)  
+    `ASIC_CMD  << 0x00070000`
 
-- Clear Reset & Disk Change flag  
-    ASIC_CMD << 0x00090000
+- **Clear Disk Change flag**  
+    This command clears the Disk Change flag.  
+    `ASIC_CMD  << 0x00080000`
 
-- Read ASIC version  
-    ASIC_CMD << 0x000A0000  
-    ASIC_DATA >> 0x????0000
+- **Clear Reset & Disk Change flag**  
+    This command clears the Reset & Disk Change flags.  
+    `ASIC_CMD  << 0x00090000`
 
-- Set Disk Type  
-    ASIC_DATA << 0x000T0000 (T = Disk Type, rest is ignored)  
-    ASIC_CMD << 0x000B0001
+- **Read ASIC version**  
+    This command returns the ASIC version.  
+    `ASIC_CMD  << 0x000A0000`  
+    `ASIC_DATA >> 0x????0000`
 
-- Request Status  
-    ASIC_CMD << 0x000C0000  
-    ASIC_DATA >> 0xSSSS0000 (SSSS = Status)  
-    Bitmask & Sense Code:
+- **Set Disk Type**  
+    This command tells the drive firmware what disk type it is used currently. This effectively changes the way the drive handles write protection.  
+    `ASIC_DATA << 0x00TT0000` (T = Disk Type)  
+    `ASIC_CMD  << 0x000B0001`
+
+- **Request Status**  
+    This command returns an extended error status.  
+    `ASIC_CMD  << 0x000C0000`  
+    `ASIC_DATA >> 0xSSSS0000` (SSSS = Status)  
+    Bitmask & Sense Code (libleo):
     - `00010000` Self-Diagnostic Error (DIAGNOSTIC_FAILURE - Error 02)
     - `00020000` Not Good Servo Information Read (NO_REFERENCE_POSITION_FOUND - Error 24)
     - `00040000` Not Good Index Gap (DRIVE_NOT_READY - Error 01)
@@ -61,52 +75,68 @@ Notice also that when each command are done, MECHA_INT is issued.
     - `00200000` Data out of range (INCOMPATIBLE_MEDIUM - Error 11)
     - Every other bit does DEVICE_COMMUNICATION_FAILURE sense code.
 
-- Standby  
-    ASIC_CMD << 0x000D0000
+- **Standby**  
+    This command puts the drive to standby mode (spinning motor and retracted head).  
+    `ASIC_CMD  << 0x000D0000`
 
-- Index Lock Retry (?)  
-    ASIC_CMD << 0x000E0001
+- **Index Lock Retry**  
+    This command is used when the drive couldn't physically lock the track to try again.  
+    `ASIC_CMD  << 0x000E0001`
 
-- Set Year/Month Time  
-    ASIC_DATA << 0xYYMM0000 (YY = Year, MM = Month, BCD)  
-    ASIC_CMD << 0x000F0000
+### Real Time Clock
 
-- Set Day/Hour Time  
-    ASIC_DATA << 0xDDHH0000 (DD = Day, HH = Hour, BCD)  
-    ASIC_CMD << 0x00100000
+- **Set RTC Year/Month Time**  
+    This command sets the Year and Month in the real time clock.  
+    `ASIC_DATA << 0xYYMM0000` (YY = Year, MM = Month, BCD)  
+    `ASIC_CMD  << 0x000F0000`
 
-- Set Minute/Second Time  
-    ASIC_DATA << 0xMMSS0000 (MM = Minute, SS = Second, BCD)  
-    ASIC_CMD << 0x00110000
+- **Set RTC Day/Hour Time**  
+    This command sets the Day and Hour in the real time clock.  
+    `ASIC_DATA << 0xDDHH0000` (DD = Day, HH = Hour, BCD)  
+    `ASIC_CMD  << 0x00100000`
 
-- Get Year/Month Time  
-    ASIC_CMD << 0x00120000  
-    ASIC_DATA >> 0xYYMM0000 (YY = Year, MM = Month, BCD)
+- **Set RTC Minute/Second Time**  
+    This command sets the Minutes and Seconds in the real time clock.  
+    `ASIC_DATA << 0xMMSS0000` (MM = Minute, SS = Second, BCD)  
+    `ASIC_CMD  << 0x00110000`
 
-- Get Day/Hour Time  
-    ASIC_CMD << 0x00130000  
-    ASIC_DATA >> 0xDDHH0000 (DD = Day, HH = Hour, BCD)
+- **Get RTC Year/Month Time**  
+    This command returns the Year and Month from the real time clock.  
+    `ASIC_CMD  << 0x00120000`  
+    `ASIC_DATA >> 0xYYMM0000` (YY = Year, MM = Month, BCD)
 
-- Get Minute/Second Time  
-    ASIC_CMD << 0x00140000  
-    ASIC_DATA >> 0xMMSS0000 (MM = Minute, SS = Second, BCD)
+- **Get RTC Day/Hour Time**  
+    This command returns the Day and Hour from the real time clock.  
+    `ASIC_CMD  << 0x00130000`  
+    `ASIC_DATA >> 0xDDHH0000` (DD = Day, HH = Hour, BCD)
+
+- **Get RTC Minute/Second Time**  
+    This command returns the Minutes and Seconds from the real time clock.  
+    `ASIC_CMD  << 0x00140000`  
+    `ASIC_DATA >> 0xMMSS0000` (MM = Minute, SS = Second, BCD)
+
+### Other
 
 - Set LED Timer  
-    ASIC_DATA << 0xIIOO0000 (II = LED-ON Time, OO = LED-OFF Time)  
-    ASIC_CMD << 0x00150000
+    This command sets the way the ACCESS LED blinks.  
+    `ASIC_DATA << 0xIIOO0000` (II = LED-ON Time, OO = LED-OFF Time)  
+    `ASIC_CMD  << 0x00150000`
 
-- Feature Inquiry  
-    ASIC_CMD << 0x001B0000  
-    ASIC_DATA >> 0x00010000 (if LEO_MOTOR_BREAK is supported)  
-                 0x00000000 (if LEO_MOTOR_BREAK is NOT supported)  
-                 0x00030000 (???)
+- **Feature Inquiry**  
+    This command returns the features available for the drive.  
+    `ASIC_CMD  << 0x001B0000`  
+    `ASIC_DATA >> 0x00010000 (if LEO_MOTOR_BREAK is supported)`  
+    `             0x00000000 (if LEO_MOTOR_BREAK is NOT supported)`  
+    `             0x00030000 (???)`
 
-- Read Calibration Data  
-    ASIC_DATA << 0xOO00000 (OO = Offset)  
-    ASIC_CMD << 0x001C0000  
-    ASIC_DATA >> 0xOODD0000 (OO = Offset, DD = Data)
+- **Read Calibration Data**  
+    This command reads from the 1K EEPROM which seems to contain calibration data.  
+    `ASIC_DATA << 0xOO00000` (OO = Offset)  
+    `ASIC_CMD  << 0x001C0000`  
+    `ASIC_DATA >> 0xOODD0000` (OO = Offset, DD = Data)
 
-- Write Calibration Data  
-    ASIC_DATA << 0xOODD0000 (OO = Offset, DD = Data)  
-    ASIC_CMD << 0x001D0000  
-    ASIC_DATA >> 0x00000000
+- **Write Calibration Data**  
+    This command writes to the 1K EEPROM which seems to contain calibration data.  
+    `ASIC_DATA << 0xOODD0000` (OO = Offset, DD = Data)  
+    `ASIC_CMD  << 0x001D0000`  
+    `ASIC_DATA >> 0x00000000`
