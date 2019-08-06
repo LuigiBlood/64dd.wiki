@@ -23,7 +23,7 @@ Notice also that when each command are finished, MECHA_INT is issued.
     `ASIC_DATA << 0xHTTT0000` (Replace TTT with Track number; H with Head number [0-1])  
     `ASIC_CMD  << 0x00020001`
 
-- **Recalibration / Rezero ** (?)  
+- **Recalibration / Rezero** (?)  
     This command seems to put every thing to zero?  
     `ASIC_CMD  << 0x00030001`
 
