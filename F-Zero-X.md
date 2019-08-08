@@ -2,7 +2,7 @@
 
 # Details
 * The European PAL version of the game expects the American Retail 64DD unit.
-* The game checks for the following Disk Game IDs:
+* The game checks for the following Disk Game Codes:
   * `EFZJ` (Japanese)
   * `EFZE` (USA & Europe)
 * The game performs the following when a F-Zero X Expansion Disk is detected (`function 800FC300` in JP version):
