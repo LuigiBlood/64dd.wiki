@@ -8,4 +8,4 @@
 * The game performs the following when a Mario Party Expansion Disk is detected:
   * Load LBA 49 to `80400000`.
   * Load `*(80400004)` block amount starting from LBA `*(80400000)` to `80400000`.
-  * Execute loaded code at `80400000`.
+  * Use LeoBootGame function (`80082890` in US version) to boot the loaded code at `80400000`.
