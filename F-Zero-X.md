@@ -13,10 +13,10 @@
     20: ???????? ???????? ???????? ????????
     
     SSSSSSSS = LBA Start
-    EEEEEEEE = LBA End + 1
+    EEEEEEEE = LBA End
     RRRRRRRR = RAM Load Address & Entrypoint
     ```
-  * Load from LBA Start to LBA End +1 at RAM Load Address.
+  * Load from \<LBA Start\> to \<LBA End\> at RAM Load Address.
   * If `800FC5C0` is 0 then other things may happen (however it is always 1..?)
   * Decrypt and boot the loaded code at described entrypoint address via LeoBootGame function (`800BB540` in JP version).
     * **The first 0x100 bytes of the loaded code are encrypted.** See 64ddutils' [_bootcodecrypto.c_](https://github.com/LuigiBlood/64dd/blob/master/64ddutils/bootcodecrypto.c) for the crypto process.
