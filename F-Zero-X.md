@@ -1,6 +1,7 @@
 **F-Zero X is a rebooter game. It loads a portion of code from disk and executes it.**
 
 # Details
+* The European PAL version of the game expects the American Retail 64DD unit.
 * The game checks for the following Disk Game IDs:
   * `EFZJ` (Japanese)
   * `EFZE` (USA & Europe)
