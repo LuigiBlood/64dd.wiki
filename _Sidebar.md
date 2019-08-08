@@ -18,3 +18,11 @@
 # Cartridges
 * [[Capture Cartridge]]
 * [[Modem Cartridge]]
+
+# Combo Games
+* [[Mario Party]]
+* [[Pokemon Stadium (J)]]
+* [[Pokemon Stadium 2 (J)]]
+* [[F-Zero X]]
+* [[Dezaemon 3D]]
+* [[Ocarina of Time]]
