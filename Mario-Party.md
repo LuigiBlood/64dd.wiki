@@ -2,7 +2,7 @@
 
 # Details
 * The game is notable for having a European PAL version that supports the Japanese Retail 64DD unit.
-* The game checks for the following Disk Game IDs:
+* The game checks for the following Game Codes:
   * `ELBJ` (Japanese)
   * `ELBE` (USA & Europe)
 * The game performs the following when a Mario Party Expansion Disk is detected:
