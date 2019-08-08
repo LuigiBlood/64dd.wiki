@@ -1,6 +1,4 @@
-# Mario Party
-
-Mario Party is a rebooter game. It loads a portion of code from disk and executes it.
+**Mario Party is a rebooter game. It loads a portion of code from disk and executes it.**
 
 **A few details:**
 * The game is notable for having a European PAL version that supports the Japanese Retail 64DD unit.
