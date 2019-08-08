@@ -2,8 +2,8 @@
 
 # Details
 * The game checks for the following Disk Game IDs:
-  * `ELBJ` (Japanese)
-  * `ELBE` (USA & Europe)
+  * `EFZJ` (Japanese)
+  * `EFZE` (USA & Europe)
 * The game performs the following when a F-Zero X Expansion Disk is detected (`function 800FC300` in JP version):
   * Load LBA 833 to `80600000`.  
     The format is the following:  
