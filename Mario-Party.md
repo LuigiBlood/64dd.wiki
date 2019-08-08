@@ -6,7 +6,14 @@
   * `ELBJ` (Japanese)
   * `ELBE` (USA & Europe)
 * The game performs the following when a Mario Party Expansion Disk is detected:
-  * Load LBA 49 to `80400000`.
-  * Load `*(80400004)` block amount starting from LBA `*(80400000)` to `80400000`.
+  * Load LBA 49 to `80400000`.  
+    The format is the following:  
+    ```
+    LLLLLLLL SSSSSSSS
+
+    LLLLLLLL = LBA Start
+    SSSSSSSS = LBA Block Amount
+    ```
+  * Load \<LBA Block Amount\> starting from \<LBA Start\> to `80400000`.
   * Decrypt and boot the loaded code at `80400000` via LeoBootGame function (`80082890` in US version).
     * **The first 0x100 bytes of the loaded code are encrypted.** See 64ddutils' [_bootcodecrypto.c_](https://github.com/LuigiBlood/64dd/blob/master/64ddutils/bootcodecrypto.c) for the crypto process.
