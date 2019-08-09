@@ -1,6 +1,6 @@
 **F-Zero X is a rebooter game. It loads a portion of code from disk and executes it.**
 
-# Details
+# Technical Details
 * The game checks for the following 64DD units:
   * Japanese Retail Unit (Japan)
   * American Retail Unit (USA & Europe)
