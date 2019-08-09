@@ -1,9 +1,12 @@
 **Mario Party is a rebooter game. It loads a portion of code from disk and executes it.**
 
-# Details
-* The game is notable for having a European PAL version that supports the Japanese Retail 64DD unit.
+# Technical Details
+* The game checks for the following 64DD units:
+  * Japanese Retail Unit (Japan & **Europe**)
+  * American Retail Unit (USA)
+  * Development Unit? (All?) [To be determined]
 * The game checks for the following Game Codes:
-  * `ELBJ` (Japanese)
+  * `ELBJ` (Japan)
   * `ELBE` (USA & Europe)
 * The game performs the following when a Mario Party Expansion Disk is detected:
   * Load LBA 49 to `80400000`.  
