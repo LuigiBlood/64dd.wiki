@@ -14,7 +14,7 @@
   * You cannot play or create a regular save file, only Disk save files.
   * When you start up a Disk save file...
     * The way the game handles disk loading is different from other games, as it uses a byte address, and calculates the address starting from LBA 1.
-    * Load `0x118` bytes from address `0x1060`.  
+    * Load `0x118` bytes from disk address `0x1060`.  
       The format is the following:  
       ```
       SSSSSSSS EEEEEEEE DDDDDDDD FFFFFFFF RRRRRRRR
@@ -25,7 +25,8 @@
       FFFFFFFF = RAM Destination Address End
       RRRRRRRR = RAM Pointer to Disk Hook Function Callbacks
       ```
-    * Execute the initial Disk Hook Callback (ID 0), with access to required basic functions.
+    * The game loads from Disk Source Address Start to End, to the RAM Destination.
+    * Execute the initial Disk Hook Callback (ID 0), with access to required basic functions passed as argument.
     * From there, depending on the implementation on the disk side, it can replace specific files.  
       It can replace the scene list, scenes, rooms, **dungeon minimaps**, entrance cutscenes, text.
       * There is a way to replace almost every file, but because of differences between revisions of the game, it is not reliable from a development standpoint.
