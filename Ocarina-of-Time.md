@@ -8,7 +8,9 @@
 * The game checks for the following Game Codes, regardless of region:
   * `EZLJ`
   * `EZLE`
-* The European PAL version of the game does contain 64DD code, and would check for Game Code `EZLP`, but it has been completely disabled.
+* The European PAL version of the game does contain 64DD code, but it has been completely disabled.
+  * If it was enabled, the game would check for Game Code `EZLP`.
+  * There is no European 64DD initialization function, only the Japanese & American ones. It is unknown what initialization the game would have used.
 * The game performs the following when an Expansion Disk is detected:
   * "Disk" is mentioned on the Title Screen.
   * You cannot play or create a regular save file, only Disk save files.
