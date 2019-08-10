@@ -55,7 +55,7 @@ _Some of the Read Errors still outputs data similar to the other kind of disk._
 * 0xE0: ROM Area LBA End (16-bit) [Base LBA = 24]
 * 0xE2: RAM Area LBA Start (16-bit) [Base LBA = 24]
 * 0xE4: RAM Area LBA End (16-bit) [Base LBA = 24]
-* 0xE8: Always 0xFFFF (16-bit)
+* 0xE6: Always 0xFFFF (16-bit)
 
 **Because Development Disk System Data is only 0xC0 bytes, the LBA areas from 0xE0 are not present, and the defect data is changed accordingly.**
 
