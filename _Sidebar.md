@@ -26,3 +26,6 @@
 * [[F-Zero X]]
 * [[Dezaemon 3D]]
 * [[Ocarina of Time]]
+
+# Other
+* [[File Formats]]
