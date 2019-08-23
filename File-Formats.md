@@ -8,11 +8,11 @@
 
 ## Talent Studio
 `TSTLT` - タレント - Talent  
-`TSTLL` - ロックタレント - Rock Talent  
+`TSTLL` - ロックタレント - Talent (Locked)  
 `TSANM` - ムービー - Movie  
-`TSANL` - ロックムービー - Rock Movie  
+`TSANL` - ロックムービー - Movie (Locked)  
 `TSBGA` - サウンドムービー - Sound Movie  
-`TSBGL` - スペシャルムービー - Special Movie
+`TSBGL` - スペシャルムービー - Special Movie (Locked)
 
 ## Polygon Studio
 `MA3D1` - 3Dさくひん - 3D Work  
