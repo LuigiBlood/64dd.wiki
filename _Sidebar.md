@@ -1,25 +1,25 @@
-# 64DD Hardware
+## 64DD Hardware
 * [[Memory Map]]
 * [[Commands]]
 * [[Registers]]
 * [[Micro Sequencer]]
 * [[CIC]]
 
-# Disk
+## Disk
 * [[Disk Format (SDK)]] (Outdated)
 * [[System Area]]
 * [[Formatting Process]]
 * [[Disk Access Process]]
 
-# Emulation
+## Emulation
 * [[Emulation Info]]
 * [[Disk Image Formats]]
 
-# Cartridges
+## Cartridges
 * [[Capture Cartridge]]
 * [[Modem Cartridge]]
 
-# Combo Games
+## Combo Games
 * [[Mario Party]]
 * [[Pokemon Stadium (J)]]
 * [[Pokemon Stadium 2 (J)]]
@@ -27,5 +27,5 @@
 * [[Dezaemon 3D]]
 * [[Ocarina of Time]]
 
-# Other
+## Other
 * [[File Formats]]
