@@ -136,3 +136,4 @@ This is where you send the size of the sector (minus 1, 0 counts) you want to ge
 Returns the following:
 - `0x00030000` for Retail Japanese 64DD
 - `0x00040000` for Development 64DD
+- `0x00050000` for Writer 64DD (maybe)
