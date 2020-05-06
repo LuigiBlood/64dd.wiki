@@ -129,8 +129,18 @@ Notice also that when each command are finished, MECHA_INT is issued.
     `ASIC_DATA << 0xIIOO0000` (II = LED-ON Time, OO = LED-OFF Time)  
     `ASIC_CMD  << 0x00150000`
 
-- **Feature Inquiry**  
-    This command returns the features available for the drive.  
+- **Write Offset Seek**  
+    This command is used for the Writer Drive.  
+    `ASIC_DATA << 0xHTTT0000` (Replace TTT with Track number; H with Head number [0-1])  
+    `ASIC_CMD  << 0x00180001`
+
+- **Check Offset**  
+    This command is used for the Writer Drive.  
+    `ASIC_DATA << 0x00000000`  
+    `ASIC_CMD  << 0x00180001`
+
+- **Read Program Version**  
+    This command returns the drive program version.  
     `ASIC_CMD  << 0x001B0000`  
     `ASIC_DATA >> 0xXXXX0000`  
     Bitmask of 0xXXXX0000:  
