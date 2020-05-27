@@ -45,8 +45,7 @@ This image format comes from 64DD Disk Dumper for the 64drive:
 
 ### Details
  * **This does not contain error correction data, nor can it tell which blocks are bad**. It is a pure logical disk dump, not in physical order.
-   * We need heuristics to figure out which System Data block is correct, usually LBA 0 (retail) or 2 (development) are correct for  
-LBA -> physical track calculation, but you never truly know in advance.
+   * We need heuristics to figure out which System Data block is correct, usually LBA 0 (retail) or 2 (development) are correct for LBA to physical track calculation, but you never truly know in advance.
  * Because **dumped blocks are always initialized with 00s**, development disk dumps will have LBAs 0 to 11 included to be shorter (as sector size is 192 bytes), padded with 00s to match the regular retail LBA block size.
  * Unlike the *.d64 format, **the file size is constant**: `0x3DEC800` bytes.
 
