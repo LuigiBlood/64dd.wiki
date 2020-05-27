@@ -23,3 +23,4 @@
 `OPT` - Configuration  
 `CRSD` - User Track  
 `CARD` - User Machine
+`GOST` - Ghost Data
