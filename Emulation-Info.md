@@ -2,6 +2,8 @@ What's coming up in this page are mostly advices from me on how to do GOOD 64DD 
 
 Basics:
  * **PI DMAs must not be instant for the main 64DD driver library (libleo) to work properly and therefore running ANY official game.**
+ * **Make sure you can issue and acknowledge CART interrupts in the emulator (Cause Register: 0x800).**
+   * This is also used for the Capture Cassette and possibly Modem Cassette.
  * **CIC and IPL3 data (0x40 to 0x1000) in the 64DD IPL ROM is different from the rest** and requires the following checksum seed:  
 `0xDD` for Japanese IPL (CIC 8303 / 8401), and `0xDE` for American IPL.
  * **LBA 12 (Cylinder Track 6 Head 0)** read must be treated in a way that it would do a read error when it is a retail disk, and a successful read when it is a development disk.
@@ -10,6 +12,8 @@ Basics:
    * **For MAME Disk Image Format**: This uses really few calculations because of the blocks being in physical order. The ordering makes it really hard for modding, so this is not a popular format. The same retail / development disk detection pattern can be used here.
    * **For .d64 Master Disk Images**: Because there's no disk formatting data included, the emulator must add it by itself. It is not possible to detect retail or development purposes.
      * The LBA area boundaries must be used for RAM Area content and prevent read access to unformatted blocks.
+ * **For combo games,** F-Zero X Expansion Kit requires to insert F-Zero X N64 Cartridge to work.
+   * When both a 64DD and a N64 cartridge are inserted into the console, **the N64 cartridge takes boot priority over the 64DD IPL.** Therefore the cartridge game is the one that boots up and will be handling the 64DD expansion itself.
 
 Suggestions:
  * **Make it so we can change disks DURING gameplay.** There's even a bit that tells the disk might have changed on the 64DD I/O.
@@ -22,3 +26,8 @@ Suggestions:
    * Not to mention that you can then just legally send the RAM area alone for custom content. Should be cool enough.
  * **Retail Japan, Retail US and Development Disk Drives must be handled seperately.** Also Disk Drive region detection may infinite loop if the expected region is wrong, without a message. This may get confusing for users.
    * We could auto-select the retail drive region, but it could also depend on the disk image.
+
+Other 64DD related suggestions:
+ * Mario Artist Paint Studio and Talent Studio **supports GameBoy Camera via the Transfer Pak.** Note that the original japanese games only supports the japanese Pocket Camera.
+ * The N64 Mouse is supported by 6 titles: Mario Artist Paint Studio, Talent Studio, Polygon Studio & Communication Kit, as well as Dezaemon 3D and Mario no Photopie on N64.
+   * It works just like a regular N64 controller except the analog stick is now a relative coordinate, and Button A and B are Left and Right click respectively.
