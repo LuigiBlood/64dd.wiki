@@ -18,9 +18,10 @@ Basics:
 Suggestions:
  * **Make it so we can change disks DURING gameplay.** There's even a bit that tells the disk might have changed on the 64DD I/O.
    * Some games uses this to copy files between games, like F-Zero X Expansion Kit that actually has Mario Artist data in it, you need to run Mario Artist Paint Studio, THEN change the disk to access the pictures.
+   * **The 64DD does not lock disks into the tray, you can eject a disk anytime.**
    * **The implementation in Project64 was done in this way:**
-     * The games checks if the disk was ejected first by polling the ASIC_STATUS register, so the disk present bit is set to 0.
-     * Then after polling the Status register 50 times, set disk present bit and disk changed bit to 1 together. The swapped disk should be detected properly.
+     * The games checks if the disk was ejected first by polling the ASIC_STATUS register, so disk present bit is set to 0.
+     * Then after polling the Status register 50 times, set disk present bit and disk changed bit to 1 together. The swapped disk should be detected properly. No interrupts needed.
      * It is possible to use a timer for this, but this has been reliable for every game.
  * **I also suggest to make a seperate file for the RAM area.** I'm not too keen on replacing data on the actual dump data.
    * Not to mention that you can then just legally send the RAM area alone for custom content. Should be cool enough.
