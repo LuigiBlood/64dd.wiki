@@ -22,5 +22,5 @@
 # F-Zero X Expansion Kit
 `OPT` - Configuration  
 `CRSD` - User Track  
-`CARD` - User Machine
+`CARD` - User Machine  
 `GOST` - Ghost Data
