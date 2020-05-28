@@ -1,6 +1,25 @@
 What's coming up in this page are mostly advices from me on how to do GOOD 64DD emulation.
 
 Basics:
+ * **All 64DD emulation implementation were based on MAME.**
+   * You can look at the following source code from MAME:  
+[src/mame/includes/n64.h](https://github.com/mamedev/mame/blob/master/src/mame/includes/n64.h) (Header)  
+[src/mame/machine/n64.cpp](https://github.com/mamedev/mame/blob/master/src/mame/machine/n64.cpp) (Machine Source)  
+[src/mame/drivers/n64.cpp](https://github.com/mamedev/mame/blob/master/src/mame/drivers/n64.cpp) (Driver Definition)
+   * The equivalent source files in Project64:
+     * Disk Image Class, manages Disk file access:    
+[Source/Project64-core/N64System/N64DiskClass.cpp](https://github.com/project64/project64/blob/master/Source/Project64-core/N64System/N64DiskClass.cpp)  
+[Source/Project64-core/N64System/N64DiskClass.h](https://github.com/project64/project64/blob/master/Source/Project64-core/N64System/N64DiskClass.h)
+     * Disk Emulation Class, manages Disk commands:  
+[Source/Project64-core/N64System/Mips/Disk.cpp](https://github.com/project64/project64/blob/master/Source/Project64-core/N64System/Mips/Disk.cpp)  
+[Source/Project64-core/N64System/Mips/Disk.h](https://github.com/project64/project64/blob/master/Source/Project64-core/N64System/Mips/Disk.h)
+     * Disk Hardware Access (via Interpreter Mode):  
+_Source/Project64-core/N64System/Mips/MemoryVirtualMem.cpp_  
+[CMipsMemoryVM::Load32CartridgeDomain2Address1()](https://github.com/project64/project64/blob/master/Source/Project64-core/N64System/Mips/MemoryVirtualMem.cpp#L1463) - 64DD Register Read Access  
+[CMipsMemoryVM::Write32PeripheralInterface()](https://github.com/project64/project64/blob/master/Source/Project64-core/N64System/Mips/MemoryVirtualMem.cpp#L2061) - PI DMA Check  
+[CMipsMemoryVM::Write32CartridgeDomain2Address1()](https://github.com/project64/project64/blob/master/Source/Project64-core/N64System/Mips/MemoryVirtualMem.cpp#L2149) - 64DD Register Write Access
+     * Disk Register Definitions:  
+[Source/Project64-core/N64System/Mips/RegisterClass.h#L485](https://github.com/project64/project64/blob/master/Source/Project64-core/N64System/Mips/RegisterClass.h#L485)
  * **PI DMAs must not be instant for the main 64DD driver library (libleo) to work properly and therefore running ANY official game.**
  * **Make sure you can issue and acknowledge CART interrupts in the emulator (Cause Register: 0x800).**
    * This is also used for the Capture Cassette and possibly Modem Cassette.
