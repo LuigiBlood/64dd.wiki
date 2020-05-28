@@ -6,14 +6,16 @@ Basics:
 [src/mame/includes/n64.h](https://github.com/mamedev/mame/blob/master/src/mame/includes/n64.h) (Header)  
 [src/mame/machine/n64.cpp](https://github.com/mamedev/mame/blob/master/src/mame/machine/n64.cpp) (Machine Source)  
 [src/mame/drivers/n64.cpp](https://github.com/mamedev/mame/blob/master/src/mame/drivers/n64.cpp) (Driver Definition)
-   * The equivalent source files in Project64:
-     * Disk Image Class, manages Disk file access:    
+   * 64DD implementation source in Project64:
+     * Disk Image Class, manages Disk Image access.  
+This performs disk file heuristics, as well as sector access in a way that allows any file format to work:  
 [Source/Project64-core/N64System/N64DiskClass.cpp](https://github.com/project64/project64/blob/master/Source/Project64-core/N64System/N64DiskClass.cpp)  
 [Source/Project64-core/N64System/N64DiskClass.h](https://github.com/project64/project64/blob/master/Source/Project64-core/N64System/N64DiskClass.h)
-     * Disk Emulation Class, manages Disk commands:  
+     * Disk Emulation Class, manages Disk registers and commands.  
+This handles all disk commands as well as real time clock:  
 [Source/Project64-core/N64System/Mips/Disk.cpp](https://github.com/project64/project64/blob/master/Source/Project64-core/N64System/Mips/Disk.cpp)  
 [Source/Project64-core/N64System/Mips/Disk.h](https://github.com/project64/project64/blob/master/Source/Project64-core/N64System/Mips/Disk.h)
-     * Disk Hardware Access (via Interpreter Mode):  
+     * Disk Hardware Register Access (via Interpreter Mode):  
 _Source/Project64-core/N64System/Mips/MemoryVirtualMem.cpp_  
 [CMipsMemoryVM::Load32CartridgeDomain2Address1()](https://github.com/project64/project64/blob/master/Source/Project64-core/N64System/Mips/MemoryVirtualMem.cpp#L1463) - 64DD Register Read Access  
 [CMipsMemoryVM::Write32PeripheralInterface()](https://github.com/project64/project64/blob/master/Source/Project64-core/N64System/Mips/MemoryVirtualMem.cpp#L2061) - PI DMA Check  
