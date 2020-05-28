@@ -1,4 +1,4 @@
-**Pokémon Stadium 2 (aka the first international Pokémon Stadium) is a reboot game. It loads a portion of code from disk and executes it.**
+**Pokémon Stadium 2 (aka the first international Pokémon Stadium) is a reboot game. It loads a portion of code from disk, disables N64 OS and executes it.**
 
 # Technical Details
 * Only the Japanese version contains 64DD Expansion Disk checks.
