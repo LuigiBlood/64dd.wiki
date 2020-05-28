@@ -1,4 +1,4 @@
-**F-Zero X is a rebooter game. It loads a portion of code from disk and executes it.**
+**F-Zero X is a rebooter game. It loads a portion of code from disk, disables N64 OS and executes it.**
 
 # Technical Details
 * The game checks for the following 64DD units:
