@@ -1,5 +1,5 @@
-## Summary
-- **Disk**
+# Summary
+- **Physical Disk**
   - Each 64DD disk contains **2** sides.
   - Each side a total of **1175** cylinder tracks over **8** different zones.
   - A track is also composed of **2** blocks.
@@ -16,11 +16,12 @@
     - Track 0 : [LBA 0] [LBA 1]
     - Track 1 : [LBA 3] [LBA 2]  
 *Notice the swapped order in Track 1.*
-  - Side 0 is read in one direction, while Side 1 is read in the other direction.
+  - Side 0 Zones are read from the start, while Side 1 Zones are read from the end.
   - C1 error correction is processed by the drive, while C2 error correction is managed by the driver.
 
-## Disk Zones
-### Amount of tracks, including defects
+# Physical Disk
+## Zones
+### Amount of Tracks, including defects
 Side 0 starts with Zone 0, Side 1 starts with Zone 1.
 
 |        | Side 0 | Side 1 |
@@ -35,8 +36,8 @@ Side 0 starts with Zone 0, Side 1 starts with Zone 1.
 | **Zone 7** | 114    | 149    |
 | **Zone 8** |        | 114    |
 
-### Sector Byte Size in each zone
-This does not count the C1 information.
+### Sector Size
+This does not count the C1 information, size is in bytes.
 
 |        | Size |
 |--------|------|
@@ -49,3 +50,6 @@ This does not count the C1 information.
 | **Zone 6** | 144  |
 | **Zone 7** | 128  |
 | **Zone 8** | 112  |
+
+# Driver Process
+## LBA ordering
