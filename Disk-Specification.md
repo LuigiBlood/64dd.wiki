@@ -1,7 +1,8 @@
 ## Summary
 - **Disk**
   - Each 64DD disk contains **2** sides, and each side a total of **1175** cylinder tracks over **8** different zones.
-  - A track is also composed of **2** blocks, made of **90** sectors each, **85** user data sectors, **4** C2 error correction sectors, and **1** gap sector (unused by the driver).
+  - A track is also composed of **2** blocks, made of **90** sectors each:  
+**85** user data sectors, **4** C2 error correction sectors, and **1** gap sector (unused by the driver).
   - Each zone has a different sector size.
   - C1 error correction data for each sector is **7** bytes. This may not be outputted by the drive.
 - **Official Driver Process**
@@ -15,6 +16,7 @@
 
 ## Disk Zones
 ### Amount of tracks, including defects
+Side 0 starts with Zone 0, Side 1 starts with Zone 1.
 
 |        | Side 0 | Side 1 |
 |--------|--------|--------|
