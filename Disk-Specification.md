@@ -16,7 +16,7 @@
     - Track 0 : [LBA 0] [LBA 1]
     - Track 1 : [LBA 3] [LBA 2]  
 *Notice the swapped order in Track 1.*
-  - Side 0 Zones are read from the start, while Side 1 Zones are read from the end.
+  - Side 0 Tracks are read from the start of the Zone, while Side 1 Tracks are read from the end of the Zone.
   - C1 error correction is processed by the drive, while C2 error correction is managed by the driver.
 
 # Physical Disk
