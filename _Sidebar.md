@@ -7,6 +7,7 @@
 
 ## Disk
 * [[Disk Format (SDK)]] (Outdated)
+* [[Disk Specification]]
 * [[System Area]]
 * [[Formatting Process]]
 * [[Disk Access Process]]
