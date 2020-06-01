@@ -7,7 +7,8 @@
 - **Official Driver Process**
   - The driver considers that each zone has a total of **12** defective tracks.
   - For seek optimizations, the ordering of the blocks is interleaved between each track.
-    - LBA 0 = Track 0 Block 0 / LBA 1 = Track 0 Block 1 / LBA 2 = Track 1 Block 1 / LBA 3 = Track 1 Block 2 / ...  
+    - LBA 0 = Track 0 Block 0 / LBA 1 = Track 0 Block 1
+    - LBA 2 = Track 1 Block 1 / LBA 3 = Track 1 Block 0  
 *Notice the swapped order in Track 1.*
   - Side 0 is read in one direction, while Side 1 is read in the other direction.
 
