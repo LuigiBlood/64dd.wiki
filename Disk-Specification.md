@@ -11,6 +11,7 @@
     - LBA 2 = Track 1 Block 1 / LBA 3 = Track 1 Block 0  
 *Notice the swapped order in Track 1.*
   - Side 0 is read in one direction, while Side 1 is read in the other direction.
+  - C1 error correction is done by the drive, while C2 error correction is managed by the driver.
 
 ## Disk Zones
 ### Amount of tracks, including defects
