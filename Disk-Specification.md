@@ -7,6 +7,7 @@
   - C1 error correction data for each sector is **7** bytes. This may not be outputted by the drive.
 - **Official Driver Process**
   - The driver considers that each zone has a total of **12** defective tracks.
+    - This effectively means that 12 tracks of each zone are ignored.
   - For seek optimizations, the ordering of the blocks is interleaved between each track.
     - LBA 0 = Track 0 Block 0 / LBA 1 = Track 0 Block 1
     - LBA 2 = Track 1 Block 1 / LBA 3 = Track 1 Block 0  
