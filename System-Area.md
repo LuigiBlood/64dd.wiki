@@ -70,7 +70,10 @@ If the read is successful, libleo considers it as a development disk, and if it 
   * `0x00` Does not use MFS
   * `0x01` Does use MFS
 * 0x07 - Disk Use `[BCD] (1 byte)`
+  * `0x00` Game Disk
 * 0x08 - Factory Line Number `[BCD] (8 bytes)`
+  * `PTN64` is used for Development Disk writing.
 * 0x10 - Production Time `[BCD] (8 bytes)`
+  * The format is `00 YYYYMMDD HHMMSS`
 * 0x18 - Company Code `[ASCII] (2 bytes)`
 * 0x1A - Free Area `(6 bytes)`
