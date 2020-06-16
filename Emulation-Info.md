@@ -22,7 +22,8 @@ _Source/Project64-core/N64System/Mips/MemoryVirtualMem.cpp_
 [CMipsMemoryVM::Write32CartridgeDomain2Address1()](https://github.com/project64/project64/blob/master/Source/Project64-core/N64System/Mips/MemoryVirtualMem.cpp#L2149) - 64DD Register Write Access
      * Disk Register Definitions:  
 [Source/Project64-core/N64System/Mips/RegisterClass.h#L485](https://github.com/project64/project64/blob/master/Source/Project64-core/N64System/Mips/RegisterClass.h#L485)
- * **PI DMAs must not be instant for the main 64DD driver library (libleo) to work properly and therefore running ANY official game.**
+ * **PI DMAs must NOT be instant for the main 64DD driver library (libleo) to work properly and therefore running ANY official game.**
+   * COUNT register hacks may render 64DD very unstable if you depend on that for timings.
  * **Make sure you can issue and acknowledge CART interrupts in the emulator (Cause Register: 0x800).**
    * This is also used for the Capture Cassette and possibly Modem Cassette.
  * **CIC and IPL3 data (0x40 to 0x1000) in the 64DD IPL ROM is different from the rest** and requires the following checksum seed:  
