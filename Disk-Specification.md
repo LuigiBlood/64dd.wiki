@@ -39,8 +39,8 @@ Side 0 starts with Zone 0, Side 1 starts with Zone 1.
 ### Sector Size
 This does not count the C1 information, size is in bytes.
 
-|        | Size |
-|--------|------|
+|            | Size |
+|------------|-----:|
 | **Zone 0** | 232  |
 | **Zone 1** | 216  |
 | **Zone 2** | 208  |
@@ -52,4 +52,17 @@ This does not count the C1 information, size is in bytes.
 | **Zone 8** | 112  |
 
 # Driver Process
-## LBA ordering
+## ROM & RAM Areas
+The System Data of the disk contains information about the Disk Type, which basically changes the ratio of ROM (Read only) / RAM (rewritable) Areas. The Disk Type is given to the 64DD drive in a command which locks / unlocks the write protection for certain zones.
+
+|            | ROM Area |
+|------------|---------:|
+| **Zone 0** | Always   |
+| **Zone 1** | Always   |
+| **Zone 2** | Always   |
+| **Zone 3** | Type 1+  |
+| **Zone 4** | Type 2+  |
+| **Zone 5** | Type 3+  |
+| **Zone 6** | Type 4+  |
+| **Zone 7** | Type 5+  |
+| **Zone 8** | Type 6+  |
