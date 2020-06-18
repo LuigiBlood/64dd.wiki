@@ -20,6 +20,9 @@ The formatting process of leowrite (via DD64.DRV) uses LBA 4 which contains the 
    * Retail Disk - LBA 0, 1, 8, 9
    * Development Disk - LBA 2, 3, 10, 11
  * Write the Disk ID data to all 85 sectors (size 0xE8) in LBAs 14 & 15.
+ * Write the Protection Block to LBA 12.
+   * **(Development Disk)** A regular block write of 00s or FFs.
+   * **(Retail Disk)** A long block write of FFs, replacing C1 error correction info with FFs (invalid).
 
 # dn (disk normalizer)
 ## Basics
