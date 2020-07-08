@@ -4,7 +4,7 @@
     
     0x0FE00000 - Capture Cassette
     
-    0x0FFD00C0 - Modem Cassette Register
+    0x0FFD00C0 - Modem Cassette I/O
     0x18000000 - Modem Cassette Library ROM
 
 ## * I/O Map *
