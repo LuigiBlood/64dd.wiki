@@ -54,4 +54,5 @@ This format was made for purposes of 64DD emulation on MAME by @Happy-yppaH. **I
 
 ### Details
  * **It is possible to convert** *.ndd files to this format using ddconvert (https://github.com/Happy-yappH/ddconvert), and backward conversion via ddconvert_back (https://github.com/LuigiBlood/ddconvert_back).
+   * The conversion process is flawed as it does not work with development disks.
  * **The filesize is also constant**: `0x435B0C0` bytes.
