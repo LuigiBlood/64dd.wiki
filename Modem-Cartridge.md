@@ -10,7 +10,7 @@ The ROM is mapped at `0x18000000`.
     0x0FFD00C0 - Main Register Control
       bit17 - IM
       bit19-21 - IF
-      bit22 - RE
-      bit24 - RI
-      bit26 - PD
+      bit22 - RE (Seize Relay, connect?)
+      bit24 - RI (Ring Indicator?)
+      bit26 - PD (Pulse Dial?)
       bit27 - RS
