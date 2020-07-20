@@ -1,0 +1,16 @@
+# Modem Library ROM
+
+The ROM is 4MB, it contains a header, as well as three different ELF library files at `0x40`, `0x100000` and `0x200000`.
+
+The ROM is mapped at `0x18000000`.
+
+# Modem Registers
+
+    0x0FFD0000 - For DMAs?
+    0x0FFD00C0 - Main Register Control
+      bit17 - IM
+      bit19-21 - IF
+      bit22 - RE
+      bit24 - RI
+      bit26 - PD
+      bit27 - RS
