@@ -138,7 +138,7 @@ Notice also that when each command are finished, MECHA_INT is issued.
 - **Check Offset**  
     This command is used for the Writer Drive.  
     `ASIC_DATA << 0x00000000`  
-    `ASIC_CMD  << 0x00180001`
+    `ASIC_CMD  << 0x00190001`
 
 - **Read Program Version**  
     This command returns the drive program version.  
@@ -161,3 +161,27 @@ Notice also that when each command are finished, MECHA_INT is issued.
     `ASIC_DATA << 0xOODD0000` (OO = Offset, DD = Data)  
     `ASIC_CMD  << 0x001D0000`  
     `ASIC_DATA >> 0x00000000`
+
+## Hidden Commands (Retail?)  
+Thanks to the dump of the H8 ROM by @ChrisPVille.  
+To access these hidden commands, one must send `LEO!` via Command 0x50:  
+    `ASIC_DATA << 0x4C450000`  
+    `ASIC_CMD  << 0x00500000`  
+    `ASIC_DATA << 0x4F210000`  
+    `ASIC_CMD  << 0x00500000`
+
+### Access Memory
+- **Set Memory Address**  
+You can access anywhere from memory, you set the address here.  
+    `ASIC_DATA << 0xXXXX0000`  
+    `ASIC_CMD  << 0x00300000`
+
+- **Read Byte from Memory Address**  
+This command is for reading from the memory address set with the command 0x30.  
+    `ASIC_CMD  << 0x00310000`  
+    `ASIC_DATA >> 0x00XX0000`
+
+- **Write Byte to Memory Address**  
+This command is for write to the memory address set with the command 0x30.  
+    `ASIC_DATA << 0x00XX0000`  
+    `ASIC_CMD  << 0x00320000`
