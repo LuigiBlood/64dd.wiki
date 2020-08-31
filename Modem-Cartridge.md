@@ -8,11 +8,13 @@ The ROM is mapped at `0x18000000`.
 
     0x0FFD0000 - For DMAs? Signal?
     0x0FFD00C0 - Main Register Control/Status
-      bit16 - Signal?
+      bit16 - Signal? (Used in asicInterruptHandler)
               Might send CART interrupts all the time, it also reads.
       bit17 - IM
+      bit18 - ? (Used in asicInterruptHandler)
       bit19-21 - IF
       bit22 - RE (Seize Relay, connect?)
+      bit23 - ? (Used in asicInterruptHandler)
       bit24 - RI (Ring Indicator?)
       bit26 - PD (Pulse Dial?)
       bit27 - RS (Reset)
