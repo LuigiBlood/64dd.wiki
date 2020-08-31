@@ -6,11 +6,14 @@ The ROM is mapped at `0x18000000`.
 
 # Modem Registers
 
-    0x0FFD0000 - For DMAs?
-    0x0FFD00C0 - Main Register Control
+    0x0FFD0000 - For DMAs? Signal?
+    0x0FFD00C0 - Main Register Control/Status
+      bit16 - Signal?
+              Might send CART interrupts all the time, it also reads.
       bit17 - IM
       bit19-21 - IF
       bit22 - RE (Seize Relay, connect?)
       bit24 - RI (Ring Indicator?)
       bit26 - PD (Pulse Dial?)
-      bit27 - RS
+      bit27 - RS (Reset)
+              Resets the register to 0x00000000
