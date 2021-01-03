@@ -8,7 +8,9 @@ Randnet Member ID is a 8 digit number, Member Password is 4 digit number.
 
 # Randnet Servlet
 ## GetCommunicationConfig
-After setting up the login to the Randnet Disk or Mario Artist Communication Kit, it will dialup to Randnet and query this URL using the login information. Once the proper information returns, the next time it connects, it will use the CHAP login information, which I assume to be unique per user (even though a lot of times the Member information seems to be given plaintext).
+After setting up the login to the Randnet Disk or Mario Artist Communication Kit, it will dialup to Randnet and query this URL using the login information. Once the proper information returns, the login is considered linked to the disk, and will use the CHAP login info next time, which I assume to be unique per user (even though a lot of times the Member information seems to be given plaintext).
+
+Keep this in mind that once the user info is linked to the disk, you cannot get rid of it. Or at least a way hasn't been found to do a complete reset.
 
 URL: `http://www.randnet.ne.jp/servlet/GetCommunicationConfig?MEMBERID=<ID>&MEMBERPW=<Password>`
 ### Returns
