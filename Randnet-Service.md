@@ -1,11 +1,15 @@
-# Randnet Initial Connection
+# Randnet Initial Dialup
 - Phone Number: 0335685050
 - CHAP User: K6R4A0N0D6N4E0T0
 - CHAP Password: K1QU0K@N
 - DNS Server: 172.16.10.30
 
+Randnet Member ID is a 8 digit number, Member Password is 4 digit number.
+
 # Randnet Servlet
 ## GetCommunicationConfig
+After setting up the login to the Randnet Disk or Mario Artist Communication Kit, it will dialup to Randnet and query this URL using the login information. Once the proper information returns, the next time it connects, it will use the CHAP login information, which I assume to be unique per user (even though a lot of times the Member information seems to be given plaintext).
+
 URL: `http://www.randnet.ne.jp/servlet/GetCommunicationConfig?MEMBERID=<ID>&MEMBERPW=<Password>`
 ### Returns
 ```
