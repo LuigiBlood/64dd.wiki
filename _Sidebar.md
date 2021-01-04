@@ -31,6 +31,10 @@
 * [[Dezaemon 3D]]
 * [[Ocarina of Time]]
 
+## Randnet
+* [[Randnet Service]]
+* [[Mario Artist Service]]
+* [[Japan Pro Golf Tour 64 Service]]
+
 ## Other
 * [[File Formats]]
-* [[Randnet Service]]
