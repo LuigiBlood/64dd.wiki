@@ -6,6 +6,23 @@
 
 Randnet Member ID is a 8 digit number, Member Password is a 4 digit number.
 
+# Randnet Access Phone Numbers
+Found in Randnet Disk dumps.
+```
+東京（２０円／分）	0077-2090064	# Tokyo (20 yen / minute)
+東京（０３）		03-3568-5050	# Tokyo (03)
+東京２			03-3568-5054	# Tokyo 2
+札幌（０１１）		011-200-5093	# Sapporo (011)
+浦和（０４８）		048-814-0519	# Urawa (048)
+神戸（０７８）		078-334-9419	# Kobe (078)
+京都（０７５）		075-693-1035	# Kyoto (075)
+船橋（０４７）		047-420-6820	# Funabashi (047)
+福岡（０９２）		092-726-3639	# Fukuoka (092)
+横浜（０４５）		045-730-3928	# Yokohama (045)
+名古屋（０５２）		052-939-1404	# Nagoya (052)
+大阪（０６）		06-4802-7509	# Osaka (06)
+```
+
 # Randnet Servlet
 ## Basic Service
 ### GetCommunicationConfig
