@@ -11,6 +11,12 @@ URL: `http://mario.randnet.ne.jp/linkfile/download.ma`
 
 URL: `http://mario.randnet.ne.jp/linkfile/printlocal.ma`
 
+URL: `http://mario.randnet.ne.jp/linkfile/gallery.ma`
+
+URL: `http://mario.randnet.ne.jp/linkfile/pastgallery.ma`
+
+URL: `http://mario.randnet.ne.jp/linkfile/pastevent.ma`
+
 URL: `http://mario.randnet.ne.jp/linkfile/randcash.csv`
 
 ## File Server
