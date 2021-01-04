@@ -32,6 +32,9 @@ APTEL=<phone1>,<phone2>,...  # Phone Numbers for Randnet Access
 ### GetNewVersion
 URL: `http://www.randnet.ne.jp/servlet/GetNewVersion?VERSION=<???>&FILEID=<???>`
 
+### AuthenticateProxy
+URL: `http://www.randnet.ne.jp/servlet/AuthenticateProxy`
+
 ### CancelService
 URL: `http://www.randnet.ne.jp/servlet/CancelService`
 
@@ -44,15 +47,20 @@ Gets current Rand Cash amount.
 
 URL: `http://www.randnet.ne.jp/servlet/QueryPrepaidAmount`
 
+### ChangeMemberPW
 URL: `http://www.randnet.ne.jp/servlet/ChangeMemberPW?MEMBERID=<ID>&DISKID=<DISK>&OLDMEMBERPW=<OldPassword>&NEWMEMBERPW=<NewPassword>`
 
-URL: `/servlet/ChangeMemberCat`
+### ChangeMemberCat
+URL: `http://www.randnet.ne.jp/servlet/ChangeMemberCat`
 
-URL: ``
-URL: ``
-URL: ``
-URL: ``
-URL: ``
+### QueryMemberCat
+URL: `http://www.randnet.ne.jp/servlet/QueryMemberCat`
+
+### ChangeMemberInfo
+URL: `http://www.randnet.ne.jp/servlet/ChangeMemberInfo`
+
+### QueryMemberInfo
+URL: `http://www.randnet.ne.jp/servlet/QueryMemberInfo`
 
 ## Shopping Management
 ### BuyContent
@@ -65,7 +73,7 @@ URL: `http://www.randnet.ne.jp/servlet/ConfirmBuyContent?`
 URL: `http://www.randnet.ne.jp/servlet/BuyTicket`
 
 ### BuyTicketInAuthenticate
-URL: `/servlet/BuyTicketInAuthenticate`
+URL: `http://www.randnet.ne.jp/servlet/BuyTicketInAuthenticate`
 
 ### ConfirmBuyTicket
 URL: `http://www.randnet.ne.jp/servlet/ConfirmBuyTicket?`
@@ -76,7 +84,11 @@ URL: `http://www.randnet.ne.jp/servlet/BuyPrepaid`
 ### ConfirmBuyPrepaid
 URL: `http://www.randnet.ne.jp/servlet/ConfirmBuyPrepaid?`
 
-URL: `/servlet/CheckCreditPW`
+### CheckCreditPW
+URL: `http://www.randnet.ne.jp/servlet/CheckCreditPW`
+
+### ChangeCreditPW
+URL: `http://www.randnet.ne.jp/servlet/ChangeCreditPW`
 
 ## Download
 ### DLResult
@@ -89,22 +101,21 @@ URL: `http://www.randnet.ne.jp/servlet/DLRetry?`
 URL: `http://www.randnet.ne.jp/servlet/DLReget?`
 
 ## E-mail Service
+### UseMail
+URL: `http://www.randnet.ne.jp/servlet/UseMail`
 
-URL: `/servlet/UseMail`
+### ChangeMailPassword
+URL: `http://www.randnet.ne.jp/servlet/ChangeMailPassword?MAILADDR=<Address>&OLDMAILPW=<OldPassword>&NEWMAILPW=<NewPassword>`
 
-URL: `/servlet/ChangeMailPassword?MAILADDR=<Address>&OLDMAILPW=<OldPassword>&NEWMAILPW=<NewPassword>`
+### RequestMailAddress
 URL: `http://www.randnet.ne.jp/servlet/RequestMailAddress?DISKID=<Disk>&MEMBERID=<ID>&IDSUF=<?>&MEMBERPW=<Password>&MAILID1=<?>&MAILID2=<?>&MAILID3=<?>&MAILPW=<Password>`
-URL: `/servlet/DeleteMailAddress`
-URL: ``
-URL: ``
-URL: ``
+
+### DeleteMailAddress
+URL: `http://www.randnet.ne.jp/servlet/DeleteMailAddress`
 
 ### CancelMailService
 URL: `http://www.randnet.ne.jp/servlet/CancelMailService`
 
 ## Other
+### Confirm
 URL: `/servlet/Confirm`
-URL: ``
-URL: ``
-URL: ``
-URL: ``
