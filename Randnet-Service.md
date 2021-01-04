@@ -36,7 +36,11 @@ URL: `http://www.randnet.ne.jp/servlet/GetNewVersion?VERSION=<???>&FILEID=<???>`
 URL: `http://www.randnet.ne.jp/servlet/AuthenticateProxy`
 
 ### CancelService
-URL: `http://www.randnet.ne.jp/servlet/CancelService`
+URL: `http://www.randnet.ne.jp/servlet/CancelService?DISKID=<Disk>&MEMBERID=<ID>&TICKETID=<Ticket>`
+#### Returns
+```
+!RC=0                        # Must be set
+```
 
 ## Randnet Member
 ### CheckMember
@@ -45,7 +49,13 @@ URL: `http://www.randnet.ne.jp/servlet/CheckMember?DISKID=<DISK>&SERVICEID=<???>
 ### QueryPrepaidAmount
 Gets current Rand Cash amount.
 
-URL: `http://www.randnet.ne.jp/servlet/QueryPrepaidAmount`
+URL: `http://www.randnet.ne.jp/servlet/QueryPrepaidAmount?MEMBERID=<ID>&MEMBERPW=<Password>`
+#### Returns
+Content-Types possible: `application/enternet-query-err` or other
+```
+!RC=0                        # Must be set
+!PREPAID=<Amount>            # Rand Cash Amount
+```
 
 ### ChangeMemberPW
 URL: `http://www.randnet.ne.jp/servlet/ChangeMemberPW?MEMBERID=<ID>&DISKID=<DISK>&OLDMEMBERPW=<OldPassword>&NEWMEMBERPW=<NewPassword>`
@@ -67,22 +77,50 @@ URL: `http://www.randnet.ne.jp/servlet/QueryMemberInfo`
 URL: `http://www.randnet.ne.jp/servlet/BuyContent?AMOUNT=<???>&TICKETID=<???>&CREDITPW=<???>&MEMBERPW=<Password>&IDSUF=<???>&MEMBERID=<ID>&METHOD=<???>&PRODUCTID=<???>&DISKID=<DISK>`
 
 ### ConfirmBuyContent
-URL: `http://www.randnet.ne.jp/servlet/ConfirmBuyContent?`
+URL: `http://www.randnet.ne.jp/servlet/ConfirmBuyContent?DISKID=<Disk>&RC=<?>`
 
 ### BuyTicket
-URL: `http://www.randnet.ne.jp/servlet/BuyTicket`
+URL: `http://www.randnet.ne.jp/servlet/BuyTicket?DISKID=<Disk>&PRODUCTID=<?>&METHOD=<?>&MEMBERID=<ID>&IDSUF=<?>&MEMBERPW=<Pass>&CREDITPW=<Pass>&AMOUNT=<?>&MAILADDR=<Address>`
+#### Returns
+Content-Types possible: `application/enternet-buy-product-err` or `application/enternet-confirm-payment` or other
+```
+!RC=0                # Must be set
+!TICKET=             # Ticket ID?
+!AMOUNT=             # Only for application/enternet-confirm-payment?
+!PREPAID=<Amount>    # Rand Cash Amount
+```
 
 ### BuyTicketInAuthenticate
 URL: `http://www.randnet.ne.jp/servlet/BuyTicketInAuthenticate`
 
 ### ConfirmBuyTicket
-URL: `http://www.randnet.ne.jp/servlet/ConfirmBuyTicket?`
+URL: `http://www.randnet.ne.jp/servlet/ConfirmBuyTicket?DISKID=<Disk>&RC=<?>`
+#### Returns
+Content-Types possible: `application/enternet-buy-cancel` or other
+```
+!RC=0                # Must be set
+!TICKET=             # Ticket ID?
+!PREPAID=<Amount>    # Rand Cash Amount
+```
 
 ### BuyPrepaid
-URL: `http://www.randnet.ne.jp/servlet/BuyPrepaid`
+URL: `http://www.randnet.ne.jp/servlet/BuyPrepaid?DISKID=<Disk>&PRODUCTID=<?>&MEMBERID=<ID>&IDSUF=<?>&CREDITPW=<Pass>&AMOUNT=<Amount>`
+#### Returns
+Content-Types possible: `application/enternet-buy-product-err` or `application/enternet-confirm-payment` or other
+```
+!RC=0                # Must be set
+!AMOUNT=             # Only for application/enternet-confirm-payment?
+!PREPAID=<Amount>    # Rand Cash Amount
+```
 
 ### ConfirmBuyPrepaid
-URL: `http://www.randnet.ne.jp/servlet/ConfirmBuyPrepaid?`
+URL: `http://www.randnet.ne.jp/servlet/ConfirmBuyPrepaid?DISKID=<Disk>&RC=<?>`
+#### Returns
+Content-Types possible: `application/enternet-buy-cancel` or other
+```
+!RC=0                # Must be set
+!PREPAID=<Amount>    # Rand Cash Amount
+```
 
 ### CheckCreditPW
 URL: `http://www.randnet.ne.jp/servlet/CheckCreditPW`
@@ -92,13 +130,19 @@ URL: `http://www.randnet.ne.jp/servlet/ChangeCreditPW`
 
 ## Download
 ### DLResult
-URL: `http://www.randnet.ne.jp/servlet/DLResult?`
+URL: `http://www.randnet.ne.jp/servlet/DLResult?DISKID=<Disk>&RC=<0 or 100>`
+#### Returns
+```
+!RC=0                # Must be set
+!PREPAID=<Amount>    # Rand Cash Amount
+!TICKET=             # Ticket ID?
+```
 
 ### DLRetry
-URL: `http://www.randnet.ne.jp/servlet/DLRetry?`
+URL: `http://www.randnet.ne.jp/servlet/DLRetry?DISKID=<Disk>&PRODUCTID=<?>`
 
 ### DLReget
-URL: `http://www.randnet.ne.jp/servlet/DLReget?`
+URL: `http://www.randnet.ne.jp/servlet/DLReget?DISKID=<Disk>&PRODUCTID=<?>&FROM=<?>`
 
 ## E-mail Service
 ### UseMail
@@ -114,8 +158,12 @@ URL: `http://www.randnet.ne.jp/servlet/RequestMailAddress?DISKID=<Disk>&MEMBERID
 URL: `http://www.randnet.ne.jp/servlet/DeleteMailAddress`
 
 ### CancelMailService
-URL: `http://www.randnet.ne.jp/servlet/CancelMailService`
+URL: `http://www.randnet.ne.jp/servlet/CancelMailService?DISKID=<Disk>&MEMBERID=<ID>&MAILADDR=<Address>&TICKETID=<Ticket>&TYPE=<?>`
+#### Returns
+```
+!RC=0                        # Must be set
+```
 
 ## Other
 ### Confirm
-URL: `/servlet/Confirm`
+URL: `http://www.randnet.ne.jp/servlet/Confirm`
