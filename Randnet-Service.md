@@ -4,7 +4,7 @@
 - CHAP Password: K1QU0K@N
 - DNS Server: 172.16.10.30
 
-Randnet Member ID is a 8 digit number, Member Password is 4 digit number.
+Randnet Member ID is a 8 digit number, Member Password is a 4 digit number.
 
 # Randnet Servlet
 ## GetCommunicationConfig
@@ -31,8 +31,41 @@ APTEL=<phone1>,<phone2>,...  # Phone Numbers for Randnet Access
 ## CheckMember
 URL: `http://www.randnet.ne.jp/servlet/CheckMember?DISKID=<DISK>&SERVICEID=<???>&MEMBERID=<ID>&MEMBERPW=<Password>`
 
+## QueryPrepaidAmount
+URL: `http://www.randnet.ne.jp/servlet/QueryPrepaidAmount`
+
 ## GetNewVersion
 URL: `http://www.randnet.ne.jp/servlet/GetNewVersion?VERSION=<???>&FILEID=<???>`
 
 ## BuyContent
 URL: `http://www.randnet.ne.jp/servlet/BuyContent?AMOUNT=<???>&TICKETID=<???>&CREDITPW=<???>&MEMBERPW=<Password>&IDSUF=<???>&MEMBERID=<ID>&METHOD=<???>&PRODUCTID=<???>&DISKID=<DISK>`
+
+## ConfirmBuyContent
+URL: `http://www.randnet.ne.jp/servlet/ConfirmBuyContent?`
+
+## BuyTicket
+URL: `http://www.randnet.ne.jp/servlet/BuyTicket`
+
+## ConfirmBuyTicket
+URL: `http://www.randnet.ne.jp/servlet/ConfirmBuyTicket?`
+
+## BuyPrepaid
+URL: `http://www.randnet.ne.jp/servlet/BuyPrepaid`
+
+## ConfirmBuyPrepaid
+URL: `http://www.randnet.ne.jp/servlet/ConfirmBuyPrepaid?`
+
+## DLResult
+URL: `http://www.randnet.ne.jp/servlet/DLResult?`
+
+## DLRetry
+URL: `http://www.randnet.ne.jp/servlet/DLRetry?`
+
+## DLReget
+URL: `http://www.randnet.ne.jp/servlet/DLReget?`
+
+## CancelService
+URL: `http://www.randnet.ne.jp/servlet/CancelService`
+
+## CancelMailService
+URL: `http://www.randnet.ne.jp/servlet/CancelMailService`
