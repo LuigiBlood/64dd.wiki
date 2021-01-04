@@ -7,13 +7,14 @@
 Randnet Member ID is a 8 digit number, Member Password is a 4 digit number.
 
 # Randnet Servlet
-## GetCommunicationConfig
+## Basic Service
+### GetCommunicationConfig
 After setting up the login to the Randnet Disk or Mario Artist Communication Kit, it will dialup to Randnet and query this URL using the login information. Once the proper information returns, the login is considered linked to the disk, and will use the CHAP login info next time, which I assume to be unique per user (even though a lot of times the Member information seems to be given plaintext).
 
 Keep this in mind that once the user info is linked to the disk, you cannot get rid of it. Or at least a way hasn't been found to do a complete reset.
 
 URL: `http://www.randnet.ne.jp/servlet/GetCommunicationConfig?MEMBERID=<ID>&MEMBERPW=<Password>`
-### Returns
+#### Returns
 ```
 !RC=0                        # Must be set
 NETWORKID=<ASCII>            # CHAP User
@@ -28,44 +29,82 @@ AP=<name1>,<name2>,...       # Names attributed to Randnet Phone Numbers (see AP
 APTEL=<phone1>,<phone2>,...  # Phone Numbers for Randnet Access
 ```
 
-## CheckMember
-URL: `http://www.randnet.ne.jp/servlet/CheckMember?DISKID=<DISK>&SERVICEID=<???>&MEMBERID=<ID>&MEMBERPW=<Password>`
-
-## QueryPrepaidAmount
-URL: `http://www.randnet.ne.jp/servlet/QueryPrepaidAmount`
-
-## GetNewVersion
+### GetNewVersion
 URL: `http://www.randnet.ne.jp/servlet/GetNewVersion?VERSION=<???>&FILEID=<???>`
 
-## BuyContent
-URL: `http://www.randnet.ne.jp/servlet/BuyContent?AMOUNT=<???>&TICKETID=<???>&CREDITPW=<???>&MEMBERPW=<Password>&IDSUF=<???>&MEMBERID=<ID>&METHOD=<???>&PRODUCTID=<???>&DISKID=<DISK>`
-
-## ConfirmBuyContent
-URL: `http://www.randnet.ne.jp/servlet/ConfirmBuyContent?`
-
-## BuyTicket
-URL: `http://www.randnet.ne.jp/servlet/BuyTicket`
-
-## ConfirmBuyTicket
-URL: `http://www.randnet.ne.jp/servlet/ConfirmBuyTicket?`
-
-## BuyPrepaid
-URL: `http://www.randnet.ne.jp/servlet/BuyPrepaid`
-
-## ConfirmBuyPrepaid
-URL: `http://www.randnet.ne.jp/servlet/ConfirmBuyPrepaid?`
-
-## DLResult
-URL: `http://www.randnet.ne.jp/servlet/DLResult?`
-
-## DLRetry
-URL: `http://www.randnet.ne.jp/servlet/DLRetry?`
-
-## DLReget
-URL: `http://www.randnet.ne.jp/servlet/DLReget?`
-
-## CancelService
+### CancelService
 URL: `http://www.randnet.ne.jp/servlet/CancelService`
 
-## CancelMailService
+## Randnet Member
+### CheckMember
+URL: `http://www.randnet.ne.jp/servlet/CheckMember?DISKID=<DISK>&SERVICEID=<???>&MEMBERID=<ID>&MEMBERPW=<Password>`
+
+### QueryPrepaidAmount
+Gets current Rand Cash amount.
+
+URL: `http://www.randnet.ne.jp/servlet/QueryPrepaidAmount`
+
+URL: `http://www.randnet.ne.jp/servlet/ChangeMemberPW?MEMBERID=<ID>&DISKID=<DISK>&OLDMEMBERPW=<OldPassword>&NEWMEMBERPW=<NewPassword>`
+
+URL: `/servlet/ChangeMemberCat`
+
+URL: ``
+URL: ``
+URL: ``
+URL: ``
+URL: ``
+
+## Shopping Management
+### BuyContent
+URL: `http://www.randnet.ne.jp/servlet/BuyContent?AMOUNT=<???>&TICKETID=<???>&CREDITPW=<???>&MEMBERPW=<Password>&IDSUF=<???>&MEMBERID=<ID>&METHOD=<???>&PRODUCTID=<???>&DISKID=<DISK>`
+
+### ConfirmBuyContent
+URL: `http://www.randnet.ne.jp/servlet/ConfirmBuyContent?`
+
+### BuyTicket
+URL: `http://www.randnet.ne.jp/servlet/BuyTicket`
+
+### BuyTicketInAuthenticate
+URL: `/servlet/BuyTicketInAuthenticate`
+
+### ConfirmBuyTicket
+URL: `http://www.randnet.ne.jp/servlet/ConfirmBuyTicket?`
+
+### BuyPrepaid
+URL: `http://www.randnet.ne.jp/servlet/BuyPrepaid`
+
+### ConfirmBuyPrepaid
+URL: `http://www.randnet.ne.jp/servlet/ConfirmBuyPrepaid?`
+
+URL: `/servlet/CheckCreditPW`
+
+## Download
+### DLResult
+URL: `http://www.randnet.ne.jp/servlet/DLResult?`
+
+### DLRetry
+URL: `http://www.randnet.ne.jp/servlet/DLRetry?`
+
+### DLReget
+URL: `http://www.randnet.ne.jp/servlet/DLReget?`
+
+## E-mail Service
+
+URL: `/servlet/UseMail`
+
+URL: `/servlet/ChangeMailPassword?MAILADDR=<Address>&OLDMAILPW=<OldPassword>&NEWMAILPW=<NewPassword>`
+URL: `http://www.randnet.ne.jp/servlet/RequestMailAddress?DISKID=<Disk>&MEMBERID=<ID>&IDSUF=<?>&MEMBERPW=<Password>&MAILID1=<?>&MAILID2=<?>&MAILID3=<?>&MAILPW=<Password>`
+URL: `/servlet/DeleteMailAddress`
+URL: ``
+URL: ``
+URL: ``
+
+### CancelMailService
 URL: `http://www.randnet.ne.jp/servlet/CancelMailService`
+
+## Other
+URL: `/servlet/Confirm`
+URL: ``
+URL: ``
+URL: ``
+URL: ``
