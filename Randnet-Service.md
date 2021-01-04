@@ -31,6 +31,11 @@ APTEL=<phone1>,<phone2>,...  # Phone Numbers for Randnet Access
 
 ### GetNewVersion
 URL: `http://www.randnet.ne.jp/servlet/GetNewVersion?VERSION=<???>&FILEID=<???>`
+#### Returns
+Content-Types possible: `application/enternet-get-new-version-msg` or other
+```
+!RC=0                        # Must be set if other content type?
+```
 
 ### AuthenticateProxy
 URL: `http://www.randnet.ne.jp/servlet/AuthenticateProxy`
@@ -44,7 +49,14 @@ URL: `http://www.randnet.ne.jp/servlet/CancelService?DISKID=<Disk>&MEMBERID=<ID>
 
 ## Randnet Member
 ### CheckMember
-URL: `http://www.randnet.ne.jp/servlet/CheckMember?DISKID=<DISK>&SERVICEID=<???>&MEMBERID=<ID>&MEMBERPW=<Password>`
+URL: `http://www.randnet.ne.jp/servlet/CheckMember?DISKID=<DISK>&SERVICEID=<???>&MEMBERID=<ID>&MEMBERPW=<Password>&MAILADDR=<Address>&VER=<?>`
+#### Returns
+```
+!RC=0                        # Must be set
+!TICKET=                     # Ticket ID?
+VER=                         # Version?
+UNREADMAIL=                  # Amount of unread mail?
+```
 
 ### QueryPrepaidAmount
 Gets current Rand Cash amount.
