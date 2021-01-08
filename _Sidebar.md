@@ -4,6 +4,7 @@
 * [[Registers]]
 * [[Micro Sequencer]]
 * [[CIC]]
+* [[64DD IPL]]
 
 ## Drive Controller (H8 CPU)
 * [[H8 Memory Map]]
