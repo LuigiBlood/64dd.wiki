@@ -4,6 +4,8 @@
 0x09FF00 - Region Info (0xC3 for JAPAN, 0x04 for USA)
 0x0A0000 - Font Bank
 0x140000 - Sound Bank
+
+80260000 - IPL Code is loaded here
 ```
 
 # Launching a Disk Game
