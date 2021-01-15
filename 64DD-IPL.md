@@ -13,6 +13,8 @@
   - Equivalent to LeoReadDiskID().
 - Load into Entrypoint N amount of blocks starting from LBA 24 (0 in SDK), both specified in Disk System Data.
   - Equivalent to LeoReadWrite(*, OS_READ, 0, *entrypoint, *N, *queue);
-- Write Disk Region bytes to `80000010`, `80000090`, `80000110`, `80000190`.
-- Put System in the same state as after IPL3 Bootstrap and Jump to Entrypoint.
-  - Roughly equivalent to LeoBootGame(), except there's no descrambling for the first 0x100 bytes.
+- Boot Disk Game. 
+  - Equivalent to LeoBootGame(), except there's no descrambling for the first 0x100 bytes.
+  - Put System in the same state as after IPL3 Bootstrap.
+  - Write Disk Region bytes to `80000010`, `80000090`, `80000110`, `80000190` (will be reused by libleo in the disk game).
+  - Jump to Entrypoint.
