@@ -17,7 +17,7 @@
         0x0000 - Face
         0x2F00 - Face without Makeup
         0x5E00 - Face Skin
-    0x12E70?- Audio Data (0x3800 bytes? Signed 8-bit PCM)
+    0x12E78 - Audio Data (0x3800 bytes, Signed 8-bit PCM 14000 Hz)
     0x16680 - Talent Information (Shift-JIS)
         0x000 - u8[21] - Name
         0x015 - u8[21] - Job
@@ -32,8 +32,8 @@
         0x097 - u8[41] - Free Space 3
         0x0C0 - u8[41] - Free Space 4
     0x16770 - Head Segment
-        0x16770 - Helmet Patterns (32x32)
-        0x17F70 - Hat Patterns (32x32)
-        0x19770 - Pattern (32x32)
-        0x19F70 - Pattern (32x32)
-    0x????? - Body Segment
+        0x0000 - Helmet Patterns (32x32)
+        0x1800 - Hat Patterns (32x32)
+        0x3000 - Pattern (32x32)
+        0x3800 - Pattern (32x32)
+    0x????? - Body Segment (After Head Segment)
