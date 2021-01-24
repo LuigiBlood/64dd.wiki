@@ -1,0 +1,13 @@
+# TSTLT (Talent Studio TaLenT)
+    0x00000 - Thumbnail
+    0x00480 - Header
+    0x004B0 - Face (64x94 Textures)
+        0x004B0 - Face
+        0x033B0 - Face without Makeup
+        0x062B0 - Face Skin
+    0x16680 - Talent Information
+    0x16770 - Head
+        0x16770 - Helmet Patterns
+        0x17F70 - Hat Patterns
+        0x19770 - Pattern
+        0x19F70 - Pattern
