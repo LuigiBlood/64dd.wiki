@@ -1,7 +1,7 @@
 # TSTLT (Talent Studio TaLenT)
     0x00000 - Thumbnail (RGBA16 24x24)
     0x00480 - Header
-        0x00 - u32   - Checksum?
+        0x00 - u32   - Checksum (every byte starting from 0x484)
         0x04 - u32   - Always 0x0000015E
         0x08 - char* - "TSTLT01"
         0x10 - u16   - Unknown
