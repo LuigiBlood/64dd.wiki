@@ -23,9 +23,9 @@
         0x015 - u8[21] - Job
         0x02A - u8     - Male (0) or Female (1)
         0x02B - u8     - Gender
-        0x02C - u8     - Birthday Digit 1 & 2 (Nibbles)
-        0x02D - u8     - Birthday Digit 3 & 4 (Nibbles)
-        0x02E - u16    - Age Digit 1 & 2 & 3 (Nibbles)
+        0x02C - u8     - Birthday Digit 1 & 2 (Nybbles)
+        0x02D - u8     - Birthday Digit 3 & 4 (Nybbles)
+        0x02E - u16    - Age Digit 1 & 2 & 3 (Nybbles)
         0x030 - u8[21] - Catchphrase
         0x045 - u8[41] - Free Space 1
         0x06E - u8[41] - Free Space 2
