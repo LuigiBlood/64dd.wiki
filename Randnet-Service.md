@@ -42,8 +42,8 @@ PROXY=???                    # Proxy?
 NOPROXY=???                  # No Proxy?
 MULTCASTADDR=???             # MultCast Address?
 MULTCASTPORT=???             # MultCast Port?
-AP=<name1>,<name2>,...       # Names attributed to Randnet Phone Numbers (see APTEL)
-APTEL=<phone1>,<phone2>,...  # Phone Numbers for Randnet Access
+AP=<name1>,<name2>,...       # Names attributed to Randnet Phone Numbers (see APTEL) [NEEDS CORRECTION, doesn't seem to just use commas]
+APTEL=<phone1>,<phone2>,...  # Phone Numbers for Randnet Access [NEEDS CORRECTION, doesn't seem to just use commas]
 ```
 
 ### GetNewVersion
