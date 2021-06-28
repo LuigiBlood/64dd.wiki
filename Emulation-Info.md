@@ -57,5 +57,5 @@ Other 64DD related suggestions:
    * It works just like a regular N64 controller except the analog stick is now a relative coordinate, and Button A and B are Left and Right click respectively.
  * **The Capture Cassette** is supported in Mario Artist Paint Studio, Talent Studio and Communication Kit.
    * It can capture NTSC video, as well as RCA audio and microphone. See [[Capture Cartridge]] for some more technical information.
- * **The Modem Cassette** is supported in Randnet Disk, Mario Artist Communication Kit and Japan Pro Golf Tour 64.
+ * **The Modem Cassette** is supported in Randnet Disk and Mario Artist Communication Kit.
    * It includes a ROM with 3 ELF library files, dynamically linked by the game at runtime.
