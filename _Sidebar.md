@@ -39,4 +39,6 @@
 
 ## Other
 * [[File Formats]]
+* [[Paint Studio Formats]]
 * [[Talent Studio Formats]]
+* [[Polygon Studio Formats]]
