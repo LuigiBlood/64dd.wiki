@@ -92,6 +92,7 @@ Notice also that when each command are finished, MECHA_INT is issued.
     `ASIC_CMD  << 0x000E0001`
 
 ### Real Time Clock
+Since there are only 2 digits for the year, libleo assumes the year goes from 1996 to 2095.
 
 - **Set RTC Year/Month Time**  
     This command sets the Year and Month in the real time clock.  
