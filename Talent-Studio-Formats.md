@@ -55,7 +55,7 @@
     0x085C0 - Background 2 (RGBA16, 128x129)
     0x106C0 - Background 3 (RGBA16, 128x129)
     0x187C0 - Background 4 (RGBA16, 128x129)
-    0x208C0 - Sample Background IDs?
+    0x208C0 - Sample Background IDs
     0x208E0 - Graffitis
         Data (0x62A0 bytes), repeated 6 times
           0x0000 - Image (CI4, 280x180)
@@ -72,10 +72,12 @@
     (Can be optional)
     0x713D0 - Talent Data
         Struct (Repeats up to 3 times)
-        0x00 - (00000001) ???
-        0x04 - (00000000) ???
-        0x08 - TSTLT File
-        After TSTLT File
-        - 0x22220 bytes struct (ends with Talent's name)
+        0x00 - File Data Type
+               1 = Talent (TSTLT)
+               3 = 3D Model (Converted from MA3D1)
+        0x04 - Relative Offset To Display List (3D Model only)
+        0x08 - File Data
+        After File Data
+        - 0x22220 (0x1D070?) bytes struct (ends with Talent/3D Model's name)
     After Talent Data
         - (TSBGA Only) - Sound Data
