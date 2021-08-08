@@ -46,11 +46,11 @@
         0x00 - Movie Name (20 bytes?)
         0x1C - Checksum?
         0x20 - "YogaFire"
-        0x2A - Format
-               00 = ?
+        0x28 - Format
+               00 = Regular Movie
                01 = ?
-               02 = ?
-               03 = Regular Animation
+               02 = Locked Sound Movie
+               03 = ?
     0x004C0 - Background 1 (RGBA16, 128x129)
     0x085C0 - Background 2 (RGBA16, 128x129)
     0x106C0 - Background 3 (RGBA16, 128x129)
