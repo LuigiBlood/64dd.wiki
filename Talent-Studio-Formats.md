@@ -37,3 +37,44 @@
         0x3000 - Pattern (32x32)
         0x3800 - Pattern (32x32)
     0x????? - Body Segment (After Head Segment)
+
+# TSANM (Talent Studio ANiMation)
+(Same format for also TSBGA with some differences)
+
+    0x00000 - Thumbnail (RGBA16 24x24)
+    0x00480 - Header
+        0x00 - Movie Name (20 bytes?)
+        0x1C - Checksum?
+        0x20 - "YogaFire"
+        0x2A - Format
+               00 = ?
+               01 = ?
+               02 = ?
+               03 = Regular Animation
+    0x004C0 - Background 1 (RGBA16, 128x129)
+    0x085C0 - Background 2 (RGBA16, 128x129)
+    0x106C0 - Background 3 (RGBA16, 128x129)
+    0x187C0 - Background 4 (RGBA16, 128x129)
+    0x208C0 - Sample Background IDs?
+    0x208E0 - Graffitis
+        Data (0x62A0 bytes), repeated 6 times
+          0x0000 - Image (CI4, 280x180)
+          0x6270 - 16-color Palette (RGBA16)
+    0x45880 - Captions
+        Header (0x18 bytes, unknown use)
+        Caption Data (0x2E bytes), repeated N times
+          0x00 - Unknown
+          0x01 - Unknown
+          0x02 - Unknown
+          0x03 - Unknown
+          0x04 - Text (40 bytes)
+          0x2C - 00 00 (Unknown)
+    (Can be optional)
+    0x713D0 - Talent Data
+        Struct (Repeats up to 3 times)
+        0x00 - (00000001) ???
+        0x04 - (00000000) ???
+        0x08 - TSTLT File
+    After Talent Data
+        - Unknown Data Struct
+        - (TSBGA Only) - Sound Data
