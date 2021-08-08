@@ -75,6 +75,7 @@
         0x00 - (00000001) ???
         0x04 - (00000000) ???
         0x08 - TSTLT File
+        After TSTLT File
+        - 0x22220 bytes struct (ends with Talent's name)
     After Talent Data
-        - Unknown Data Struct
         - (TSBGA Only) - Sound Data
