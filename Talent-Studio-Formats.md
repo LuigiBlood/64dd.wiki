@@ -62,7 +62,7 @@
           0x6270 - 16-color Palette (RGBA16)
     0x45880 - Captions
         Header (0x18 bytes, unknown use)
-        Caption Data (0x2E bytes), repeated N times
+        Caption Data (0x2E bytes), repeated 55 times
           0x00 - Unknown
           0x01 - Unknown
           0x02 - Unknown
