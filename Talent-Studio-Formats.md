@@ -75,7 +75,7 @@
         0x00 - File Data Type
                1 = Talent (TSTLT)
                3 = 3D Model (Converted from MA3D1)
-        0x04 - Relative Offset To Display List (3D Model only)
+        0x04 - Relative Offset To Display List (3D Model only) (fixed 0x18C30 byte block?)
         0x08 - File Data
         After File Data
         - 0x22220 (0x1D070?) bytes struct (ends with Talent/3D Model's name)
