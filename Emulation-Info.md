@@ -9,8 +9,8 @@ Basics:
    * 64DD implementation source in Project64:
      * Disk Image Class, manages Disk Image access.  
 This performs disk file heuristics, as well as sector access in a way that allows any file format to work:  
-[Source/Project64-core/N64System/N64DiskClass.cpp](https://github.com/project64/project64/blob/master/Source/Project64-core/N64System/N64DiskClass.cpp)  
-[Source/Project64-core/N64System/N64DiskClass.h](https://github.com/project64/project64/blob/master/Source/Project64-core/N64System/N64DiskClass.h)
+[Source/Project64-core/N64System/N64Disk.cpp](https://github.com/project64/project64/blob/master/Source/Project64-core/N64System/N64Disk.cpp)  
+[Source/Project64-core/N64System/N64Disk.h](https://github.com/project64/project64/blob/master/Source/Project64-core/N64System/N64Disk.h)
      * Disk Emulation Class, manages Disk registers and commands.  
 This handles all disk commands as well as real time clock:  
 [Source/Project64-core/N64System/Mips/Disk.cpp](https://github.com/project64/project64/blob/master/Source/Project64-core/N64System/Mips/Disk.cpp)  
@@ -21,7 +21,7 @@ _Source/Project64-core/N64System/Mips/MemoryVirtualMem.cpp_
 [CMipsMemoryVM::Write32PeripheralInterface()](https://github.com/project64/project64/blob/master/Source/Project64-core/N64System/Mips/MemoryVirtualMem.cpp#L2061) - PI DMA Check  
 [CMipsMemoryVM::Write32CartridgeDomain2Address1()](https://github.com/project64/project64/blob/master/Source/Project64-core/N64System/Mips/MemoryVirtualMem.cpp#L2149) - 64DD Register Write Access
      * Disk Register Definitions:  
-[Source/Project64-core/N64System/Mips/RegisterClass.h#L485](https://github.com/project64/project64/blob/master/Source/Project64-core/N64System/Mips/RegisterClass.h#L485)
+[Source/Project64-core/N64System/Mips/Register.h#L485](https://github.com/project64/project64/blob/master/Source/Project64-core/N64System/Mips/Register.h#L485)
  * **PI DMAs must NOT be instant for the main 64DD driver library (libleo) to work properly and therefore running ANY official game.**
    * COUNT register hacks may render 64DD very unstable if you depend on that for timings.
  * **Make sure you can issue and acknowledge CART interrupts in the emulator (Cause Register: 0x800).**
