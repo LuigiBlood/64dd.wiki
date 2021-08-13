@@ -4,7 +4,7 @@
 * The game checks for the following 64DD units:
   * Japanese Retail Unit (Japan & **Europe**)
   * American Retail Unit (USA)
-  * Development Unit? (All?) [To be determined]
+  * Development Unit (All)
 * The game checks for the following Game Codes:
   * `ELBJ` (Japan)
   * `ELBE` (USA & Europe)
