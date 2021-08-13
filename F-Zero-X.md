@@ -3,11 +3,12 @@
 # Technical Details
 * The game checks for the following 64DD units:
   * Japanese Retail Unit (Japan)
-  * American Retail Unit (USA & Europe)
-  * Development Unit? (All?) [To be determined]
+  * American Retail Unit (USA)
+  * Development Unit (All)
 * The game checks for the following Disk Game Codes:
-  * `EFZJ` (Japanese)
-  * `EFZE` (USA & Europe)
+  * Checks if the Company Code is `01` (Nintendo).
+  * Checks if the last 3 letters of the Game Code are `FZJ` (Japan) or `FZE` (USA).
+  * Checks if the first letter of the Game Code is between `E` to `Z`.
 * The game performs the following when a F-Zero X Expansion Disk is detected (`function 800FC300` in JP version):
   * Load LBA 833 to `80600000`.  
     The format is the following:  
