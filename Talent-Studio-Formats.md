@@ -44,13 +44,15 @@
     0x00000 - Thumbnail (RGBA16 24x24)
     0x00480 - Header
         0x00 - Movie Name (20 bytes?)
-        0x1C - Checksum?
+        0x18 - Checksum?
+        0x1C - File Size
         0x20 - "YogaFire"
         0x28 - Format
                00 = Regular Movie
-               01 = ?
+               01 = Sound Movie
                02 = Locked Sound Movie
                03 = ?
+        0x2C - ???
     0x004C0 - Background 1 (RGBA16, 128x129)
     0x085C0 - Background 2 (RGBA16, 128x129)
     0x106C0 - Background 3 (RGBA16, 128x129)
