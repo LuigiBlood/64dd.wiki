@@ -32,3 +32,39 @@
     0x05000548 - Test Write					(ASIC_TEST_PIN_SEL)
     
     0x05000580 - Microsequencer RAM				(MSEQ_RAM_ADDR)
+
+## * PI Settings *
+### 64DD I/O (Cartridge Domain 2)
+    LAT = 0x03 = 4 cycles
+    PWM = 0x06 = 7 cycles
+    PGS = 0x06 = 256 bytes page size?
+    RLS = 0x02 = 3 cycles
+
+### 64DD IPL ROM (Cartridge Domain 1)
+ROM Header contains 0x80270740
+
+    LAT = 0x40 = 65 cycles
+    PWM = 0x07 = 8 cycles
+    PGS = 0x07 = 512 bytes page size
+    RLS = 0x02 = 3 cycles
+
+### Capture Cassette I/O (Cartridge Domain 2)
+    LAT = 0x01 = 2 cycles
+    PWM = 0x09 = 10 cycles
+    PGS = 0x07 = 512 bytes page size
+    RLS = 0x03 = 4 cycles
+
+### Capture Cassette Data (Cartridge Domain 2)
+    LAT = 0x32 = 51 cycles
+    PWM = 0x04 = 5 cycles
+    PGS = 0x07 = 512 bytes page size
+    RLS = 0x01 = 2 cycles
+
+### Modem Cassette I/O (Cartridge Domain 2)
+    LAT = 0x05 = 6 cycles
+    PWM = 0x06 = 7 cycles
+    PGS = 0x05 = 128 bytes page size?
+    RLS = 0x02 = 3 cycles
+
+### Modem Cassette ROM (Cartridge Domain 1)
+ROM Header contains 0x80371240 (TODO)
