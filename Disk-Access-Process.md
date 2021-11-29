@@ -26,9 +26,9 @@ SS = Sector Size - 1 including C1 [+7]
 `ASIC_HOST_SECBYTE << 0x00SS0000` (SS = Sector Size - 1)
   - `ASIC_SEQ_CTL |= 0x40000000` to enable Micro Sequencer.
 
-- Setup Buffer Manager Control `ASIC_BM_CTL` (libleo uses a shadow register variable)
-  - Write Shadow Register ORed with Reset Bit (`0x10000000`).
-  - Then set the following to `ASIC_BM_CTL`:
+- Setup Buffer Manager Control `ASIC_BM_CTL`
+  - `ASIC_BM_CTL |= 0x10000000` to reset Buffer Manager.
+  - Then set the following to `ASIC_BM_CTL` (in one write):
     - `0x00SS0000` = Sector to start from (0x00 = Block 0 or 0x5A = Block 1).
     - `0x40000000` = Read Mode Bit
     - `0x02000000` = Blocks Transfer Bit to read more than one block (if needed)  
