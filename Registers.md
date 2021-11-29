@@ -122,14 +122,14 @@ This is done by most games (IPL too) after setting the PI.
 
 ## Sector Size
 `(0x05000528: ASIC_HOST_SECBYTE)`  
-This is where you send the size of the sector (minus 1, 0 counts) you want to get.
+This is where you send the size of the sector MINUS 1 you want to get.
 
 ## Sectors per Block, Full Size
 `(0x05000530: ASIC_SEC_BYTE)`
 
 `0xSSBB0000`  
-- SS = Number of sectors in a block minus the gap sector, so usually 89 (0x59).
-- BB = Number of bytes in each sector INCLUDING C1 data (+ 7 bytes) [0 also counts here].
+- SS = Number of sectors in a block MINUS 1, so usually 89 (0x59).
+- BB = Number of bytes in each sector INCLUDING C1 data (+ 7 bytes) MINUS 1.
 
 ## ID
 `(0x05000540: ASIC_ID_REG)`  
@@ -137,4 +137,3 @@ Returns the following:
 - `0x00010000` for Retail?
 - `0x00030000` for Retail 64DD
 - `0x00040000` for Development 64DD
-- `0x00050000` for Writer 64DD (maybe)
