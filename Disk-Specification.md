@@ -8,7 +8,7 @@
     - **4** C2 error correction sectors
     - **1** gap sector (unused by the driver).
   - The sector size depends on the zone.
-  - C1 error correction data for each sector is **8** bytes. This may or may not be outputted by the drive.
+  - C1 error correction data for each sector is **7** bytes. This may or may not be outputted by the drive.
 - **Official Driver Process**
   - The driver considers that each zone has a total of **12** defective tracks.
     - This effectively means that 12 tracks of each zone are ignored.
