@@ -49,9 +49,11 @@ Wraps from Block 1 to 0 automatically.
     - Oddity: The hardware actually issues interrupts on every C2 sector read but does not set the C2 Request bit!
   - libleo actually keeps track of the amount of sectors read to ensure everything in done in the right order.
     - It also checks if the proper data request or C2 data request information bit has been set.
-- Once a block has been read...
-  - You can turn on PI Interrupt.
+- Once one block has been read:
   - If there are C1 errors in the user sectors, then do C2 error correction (done in software by libleo).
   - If there are NO C1 errors then it ORs the first 4 32-bit values of C2 together, if it's not 0 then there's an error in the read?
+- Once everything needed in a single track has been read (1 or 2 blocks from it):
+  - Buffer Manager has automatically stopped.
+  - You can turn on PI Interrupt.
 
 # Virtual Access Process (LBA Conversion)
