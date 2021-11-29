@@ -20,7 +20,7 @@ Read [[Disk Specification]] page first.
   - Upload Sequence to MSEQ RAM (`0xA5000580`)
   - Set Full Sector Info.  
 `ASIC_SEC_BYTE << 0xBBSS0000`  
-BB = Amount of sectors in a block -1 **(always 0x59)**  
+BB = Amount of user sectors and C2 sectors in a block - 1 **(always 0x59)**  
 SS = Sector Size - 1 including C1 [+7]
   - Set Sector Bytes to Read.  
 `ASIC_HOST_SECBYTE << 0x00SS0000` (SS = Sector Size - 1)
