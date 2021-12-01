@@ -59,4 +59,41 @@ Wraps from Block 1 to 0 automatically.
   - Buffer Manager has automatically stopped.
   - You can turn on PI Interrupt.
 
+## Write
+- Set Write Micro Sequence to MSEQ RAM (see [[Micro Sequencer]] Regular Command)
+  - `ASIC_SEQ_CTL &= ~0x40000000` to disable Micro Sequencer.
+  - Set byte address 0x12 of the sequence to `Sector Size - 1`.
+  - Upload Sequence to MSEQ RAM (`0xA5000580`)
+  - Set Full Sector Info.  
+`ASIC_SEC_BYTE << 0xBBSS0000`  
+BB = Amount of user sectors and C2 sectors in a block - 1 **(always 0x59)**  
+SS = Sector Size - 1 including C1 [+7]
+  - Set Sector Bytes to Read.  
+`ASIC_HOST_SECBYTE << 0x00SS0000` (SS = Sector Size - 1)
+  - `ASIC_SEQ_CTL |= 0x40000000` to enable Micro Sequencer.
+
+- Setup Buffer Manager Control `ASIC_BM_CTL`
+  - `ASIC_BM_CTL |= 0x10000000` to reset Buffer Manager.
+  - Then set the following to `ASIC_BM_CTL` (in one write):
+    - `0x00SS0000` = Sector to start from (0x00 = Block 0 or 0x5A = Block 1).
+    - `0x02000000` = Blocks Transfer Bit to read more than one block (if needed)  
+Wraps from Block 1 to 0 automatically.
+
+- Start Write Data (libultra does some of this!)
+  - Turn off PI Interrupt.
+  - `ASIC_BM_CTL |= 0x80000000` to start Buffer Manager.
+- **Cartridge Interrupt will be issued for every sector to be written into buffer.**
+  - `ASIC_STATUS` will have Buffer Manager Interrupt set (`0x04000000`).
+    - If `ASIC_STATUS` has bit `0x08000000` set then a Buffer Manager Error has occured.
+  - If `ASIC_STATUS` has bit `0x40000000` set, the drive is requesting user sector data.
+    - You can DMA one sector to the Data Sector buffer `0xA5000400` to RAM.
+  - There is one more Buffer Manager Interrupt after writing all user sectors (it does not request user sector data).
+    - You do not need to make C2 error correction information, seems to be automatically handled by the drive.
+    - If we're in Blocks Transfer mode then subsequent interrupts should be for the other block in the track.
+  - libleo actually keeps track of the amount of sectors written to ensure everything in done in the right order.
+    - It also checks if the proper data request information bit has been set.
+- Once everything needed in a single track has been written (1 or 2 blocks):
+  - Buffer Manager has automatically stopped.
+  - You can turn on PI Interrupt.
+
 # Virtual Access Process (LBA Conversion)
