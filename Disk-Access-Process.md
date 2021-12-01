@@ -11,6 +11,7 @@ Read [[Disk Specification]] page first.
     - If `ASIC_STATUS` has bit `0x00020000` set then a Mechanic Error has occured.
   - `ASIC_CUR_TK` should have the exact head and track info ORed with `0x60000000` (Index Lock).
     - If not, then the seek process has not found a reference position.
+  - If doing a Write Seek, if `ASIC_STATUS` has bit `0x00040000` set then a Write Protect error has occured (Only happens for Retail Drives.)
   - `ASIC_BM_CTL |= 0x01000000` to acknowledge and reset Mechanic Interrupt.
 
 ## Read
