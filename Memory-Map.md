@@ -3,6 +3,8 @@
     0x06000000 - 64DD IPL ROM / Development DISK IPL Cartridge ROM
     
     0x0FE00000 - Capture Cassette I/O
+
+    0x0FE70000 - Smart Media Card I/O
     
     0x0FFD0000 - Modem Cassette I/O
     0x18000000 - Modem Cassette Library ROM
