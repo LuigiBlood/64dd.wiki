@@ -60,10 +60,15 @@ Notice also that when each command are finished, MECHA_INT is issued.
     `ASIC_CMD  << 0x00090000`
 
 - **Read ASIC version**  
-    This command returns the ASIC version.  
+    This command can return the ASIC version and another thing.  
+    `ASIC_DATA << 0x00000000`
     `ASIC_CMD  << 0x000A0000`  
-    `ASIC_DATA >> 0x01140000` (Value returned on my retail 64DD)  
-    If ASIC_DATA contains `0x7XXXXXXX` then the drive is a writer.
+    `ASIC_DATA >> 0x01140000` (Value returned on my retail 64DD, value at H8 ROM `0x004C`)  
+    If ASIC_DATA contains `0x7XXXXXXX` then the drive is a writer.  
+    Other behavior:  
+    `ASIC_DATA << 0x00010000`
+    `ASIC_CMD  << 0x000A0000`  
+    `ASIC_DATA >> 0x53000000` (Value returned on my retail 64DD, value at H8 ROM `0x006E`)
 
 - **Set Disk Type**  
     This command tells the drive firmware what disk type it is used currently. This effectively makes the firmware handle which disk zones should be write protected (and therefore is possible to trick the firmware).  
