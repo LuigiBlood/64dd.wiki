@@ -45,7 +45,6 @@ Wraps from Block 1 to 0 automatically.
     - libleo keeps track of which sectors the error has occured for C2 Correction.
     - Above 4 C1 errors, libleo aborts the read.
     - If errors are happening in the C2 section of the block, libleo also aborts the read.
-      - Aborting the read implies doing `ASIC_BM_CTL |= 0x10000000` to **reset the Buffer Manager and stop everything.**
   - If `ASIC_STATUS` has bit `0x40000000` set, a user sector has been copied into the buffer.
     - You can DMA one sector from the Data Sector buffer `0xA5000400` to RAM.
   - If `ASIC_STATUS` has bit `0x10000000` set, all 4 C2 Sectors has been copied into the buffer.
@@ -58,6 +57,10 @@ Wraps from Block 1 to 0 automatically.
   - If there are NO C1 errors then it ORs the first 4 32-bit values of C2 together, if it's not 0 then there's an error in the read?
 - Once everything needed in a single track has been read (1 or 2 blocks from it):
   - Buffer Manager has automatically stopped.
+  - You can turn on PI Interrupt.
+- Aborting works like this:
+  - `ASIC_BM_CTL |= 0x10000000` to **reset the Buffer Manager and stop everything.**
+  - Then rewrite `ASIC_BM_CTL` without that bit set.
   - You can turn on PI Interrupt.
 
 ## Write
@@ -95,6 +98,10 @@ Wraps from Block 1 to 0 automatically.
     - It also checks if the proper data request information bit has been set.
 - Once everything needed in a single track has been written (1 or 2 blocks):
   - Buffer Manager has automatically stopped.
+  - You can turn on PI Interrupt.
+- Aborting works like this:
+  - `ASIC_BM_CTL |= 0x10000000` to **reset the Buffer Manager and stop everything.**
+  - Then rewrite `ASIC_BM_CTL` without that bit set.
   - You can turn on PI Interrupt.
 
 # Virtual Access Process (LBA Conversion)
