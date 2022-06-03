@@ -121,6 +121,7 @@ Since there are only 2 digits for the year, libleo assumes the year goes from 19
 
 - **Get RTC Minute/Second Time**  
     This command returns the Minutes and Seconds from the real time clock.  
+    **THIS MUST BE CALLED FIRST, else the internal buffer containing RTC info isn't updated.**
     `ASIC_CMD  << 0x00140000`  
     `ASIC_DATA >> 0xMMSS0000` (MM = Minute, SS = Second, BCD)
 
