@@ -43,13 +43,15 @@ Notice also that when each command are finished, MECHA_INT is issued.
 
 - **Set Standby Delay**  
     This command sets the delay from active mode (active head) to standby mode (retracted head).  
-    `ASIC_DATA << 0x00SS0000` (Replace SS with seconds)  
-    `ASIC_CMD  << 0x00060000`
+    `ASIC_DATA << 0xEESS0000` (Replace SS with seconds)  
+    `ASIC_CMD  << 0x00060000`  
+    If bit0 of `EE` is 1 then disable Standby Delay.
 
 - **Set Sleep Delay**  
     This command sets the delay from standby mode (active motor) to sleep mode (motor stops spinning).  
-    `ASIC_DATA << 0x00SS0000` (Replace SS with seconds)  
-    `ASIC_CMD  << 0x00070000`
+    `ASIC_DATA << 0xEESS0000` (Replace SS with seconds)  
+    `ASIC_CMD  << 0x00070000`  
+    If bit0 of `EE` is 1 then disable Sleep Delay.
 
 - **Clear Disk Change flag**  
     This command clears the Disk Change flag in ASIC_STATUS.  
@@ -64,7 +66,9 @@ Notice also that when each command are finished, MECHA_INT is issued.
     `ASIC_DATA << 0x00000000`  
     `ASIC_CMD  << 0x000A0000`  
     `ASIC_DATA >> 0x01140000` (Value returned on my retail 64DD, value at H8 ROM `0x004C`)  
-    If ASIC_DATA contains `0x7XXXXXXX` then the drive is a writer.  
+    If ASIC_DATA is `0x7XXXXXXX` then the drive is a writer drive.  
+    If ASIC_DATA is `0x1XXXXXXX` then the drive is a development drive?  
+    If ASIC_DATA is `0x0XXXXXXX` then the drive is a retail drive?  
     Other behavior:  
     `ASIC_DATA << 0x00010000`  
     `ASIC_CMD  << 0x000A0000`  
@@ -85,7 +89,7 @@ Notice also that when each command are finished, MECHA_INT is issued.
     - `00040000` Not Good Index Gap (DRIVE_NOT_READY - Error 01)
     - `00080000` Timeout (NO_SEEK_COMPLETE - Error 21)
     - `00100000` Undefined Command (DEVICE_COMMUNICATION_FAILURE - Error 41)
-    - `00200000` Data out of range (INCOMPATIBLE_MEDIUM - Error 11)
+    - `00200000` Invalid Argument / Data (INCOMPATIBLE_MEDIUM - Error 11)
     - Every other bit does DEVICE_COMMUNICATION_FAILURE sense code.
 
 - **Standby**  
@@ -111,6 +115,7 @@ Since there are only 2 digits for the year, libleo assumes the year goes from 19
 
 - **Set RTC Minute/Second Time**  
     This command sets the Minutes and Seconds in the real time clock.  
+    **THIS MUST BE CALLED LAST to initiate write to the RTC chip.**  
     `ASIC_DATA << 0xMMSS0000` (MM = Minute, SS = Second, BCD)  
     `ASIC_CMD  << 0x00110000`
 
@@ -126,7 +131,7 @@ Since there are only 2 digits for the year, libleo assumes the year goes from 19
 
 - **Get RTC Minute/Second Time**  
     This command returns the Minutes and Seconds from the real time clock.  
-    **THIS MUST BE CALLED FIRST, else the internal buffer containing RTC info isn't updated.**  
+    **THIS MUST BE CALLED FIRST to initiate reading info from RTC chip.**  
     `ASIC_CMD  << 0x00140000`  
     `ASIC_DATA >> 0xMMSS0000` (MM = Minute, SS = Second, BCD)
 
@@ -136,16 +141,6 @@ Since there are only 2 digits for the year, libleo assumes the year goes from 19
     This command sets the way the ACCESS LED blinks.  
     `ASIC_DATA << 0xIIOO0000` (II = LED-ON Time, OO = LED-OFF Time)  
     `ASIC_CMD  << 0x00150000`
-
-- **Write Offset Seek**  
-    This command is used for the Writer Drive.  
-    `ASIC_DATA << 0xHTTT0000` (Replace TTT with Track number; H with Head number [0-1])  
-    `ASIC_CMD  << 0x00180001`
-
-- **Check Offset**  
-    This command is used for the Writer Drive.  
-    `ASIC_DATA << 0x00000000`  
-    `ASIC_CMD  << 0x00190001`
 
 - **Read Program Version**  
     This command returns the drive program version.  
@@ -169,7 +164,19 @@ Since there are only 2 digits for the year, libleo assumes the year goes from 19
     `ASIC_CMD  << 0x001D0000`  
     `ASIC_DATA >> 0x00000000`
 
-## Hidden Commands (Retail?)  
+### Writer
+
+- **Write Offset Seek**  
+    This command is used for the Writer Drive.  
+    `ASIC_DATA << 0xHTTT0000` (Replace TTT with Track number; H with Head number [0-1])  
+    `ASIC_CMD  << 0x00180001`
+
+- **Check Offset**  
+    This command is used for the Writer Drive.  
+    `ASIC_DATA << 0x00000000`  
+    `ASIC_CMD  << 0x00190001`
+
+## Hidden Commands  
 Thanks to the dump of the H8 ROM by @ChrisPVille.  
 To access these hidden commands, one must send `LEO!` via Command 0x50:  
     `ASIC_DATA << 0x4C450000`  
