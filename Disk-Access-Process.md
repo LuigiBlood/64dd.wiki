@@ -91,13 +91,13 @@ Wraps from Block 1 to 0 automatically.
     - If `ASIC_STATUS` has bit `0x08000000` set then a Buffer Manager Error has occured.
   - If `ASIC_STATUS` has bit `0x40000000` set, the drive is requesting user sector data.
     - You can DMA one sector to the Data Sector buffer `0xA5000400` to RAM.
-  - There is one more Buffer Manager Interrupt after writing all user sectors (it does not request user sector data).
-    - You do not need to make C2 error correction information, seems to be automatically handled by the drive.
-    - If we're in Blocks Transfer mode then subsequent interrupts should be for the other block in the track.
+  - If we're in Blocks Transfer mode then subsequent interrupts should be for the other block in the track.
   - libleo actually keeps track of the amount of sectors written to ensure everything in done in the right order.
     - It also checks if the proper data request information bit has been set.
 - Once everything needed in a single track has been written (1 or 2 blocks):
-  - Buffer Manager has automatically stopped.
+  - After writing all user sectors, there is one more Buffer Manager Interrupt (it does NOT request user sector data).
+    - You do not need to make C2 error correction information, seems to be automatically handled by the drive.
+  - Then buffer manager has automatically stopped.
   - You can turn on PI Interrupt.
 - Aborting works like this:
   - `ASIC_BM_CTL |= 0x10000000` to **reset the Buffer Manager and stop everything.**
