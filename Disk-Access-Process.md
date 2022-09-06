@@ -39,7 +39,8 @@ Wraps from Block 1 to 0 automatically.
   - Turn off PI Interrupt.
   - `ASIC_BM_CTL |= 0x80000000` to start Buffer Manager.
 - **Cartridge Interrupt will be issued for every sector read and put into buffer.**
-  - `ASIC_STATUS` will have Buffer Manager Interrupt set (`0x04000000`).
+  - Read `ASIC_STATUS` to acknowledge Buffer Manager interrupt.
+    - `ASIC_STATUS` will have Buffer Manager Interrupt set (`0x04000000`).
     - If `ASIC_STATUS` has bit `0x08000000` set then a Buffer Manager Error has occured.
   - If `ASIC_BM_STATUS` has both bits `0x00600000` set OR bit `0x02000000` set then a C1 error has occured.
     - libleo keeps track of which sectors the error has occured for C2 Correction.
@@ -87,7 +88,8 @@ Wraps from Block 1 to 0 automatically.
   - Turn off PI Interrupt.
   - `ASIC_BM_CTL |= 0x80000000` to start Buffer Manager.
 - **Cartridge Interrupt will be issued for every sector to be written into buffer.**
-  - `ASIC_STATUS` will have Buffer Manager Interrupt set (`0x04000000`).
+  - Read `ASIC_STATUS` to acknowledge Buffer Manager interrupt.
+    - `ASIC_STATUS` will have Buffer Manager Interrupt set (`0x04000000`).
     - If `ASIC_STATUS` has bit `0x08000000` set then a Buffer Manager Error has occured.
   - If `ASIC_STATUS` has bit `0x40000000` set, the drive is requesting user sector data.
     - You can DMA one sector to the Data Sector buffer `0xA5000400` to RAM.
