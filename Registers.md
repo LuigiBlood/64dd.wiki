@@ -42,6 +42,9 @@ They can tell in whether mode the 64DD drive currently is:
 - Standby Mode: `0 1` (Motor Spinning, Head Retracted)
 - Active Mode:  `0 0` (Motor Spinning, Head not retracted)
 
+### BM Interrupt
+Reading this register acknowledges the BM Interrupt and releases the CART interrupt afterwards.
+
 ### 64DD Presence Check
 The software masks this status with 0x0000FFFF and if it's not 0, it means the 64DD isn't plugged in.
 
