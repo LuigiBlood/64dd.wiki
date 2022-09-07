@@ -140,3 +140,4 @@ Returns the following:
 - `0x00010000` for Retail?
 - `0x00030000` for Retail 64DD
 - `0x00040000` for Development 64DD
+- `0x00050000` for Writer 64DD
