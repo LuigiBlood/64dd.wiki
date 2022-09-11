@@ -85,10 +85,7 @@ This is where you send Buffer Manager Control bits, as well as the Sector number
 
 ## Sector Error Status
 `0x05000514: ASIC_ERR_SECTOR`  
-Contains the error and sector info.
-`0xNNSS0000`  
 
-    NN=
     - AM Fail       (0x80000000)
     - Micro Fail    (0x40000000)
     - Spindle Fail  (0x20000000)
@@ -97,9 +94,6 @@ Contains the error and sector info.
     - No Disk       (0x04000000)
     - Clock Unlock  (0x02000000)
     - Self Stop     (0x01000000)
-    
-    SS=
-    Sector Number
 
 ## Micro Sequencer Status
 `(0x05000518: ASIC_SEQ_STATUS)`  
