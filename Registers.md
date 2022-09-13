@@ -25,6 +25,7 @@ Contains 64DD status and interrupt masks.
     - Disk Present              (0x01000000)
     - Busy State                (0x00800000)
     - Reset State               (0x00400000)
+    - Related to BM?            (0x00200000)
     - Motor NOT Spinning        (0x00100000)
     - Head Retracted            (0x00080000)
     - Write Protect Error       (0x00040000)
