@@ -122,7 +122,8 @@ Tells the current sector in the track, but also the Index Lock (0x60000000).
 ## Hard Reset
 `(0x05000520: ASIC_HARD_RESET)`  
 Write 0xAAAA0000 to reset the drive.  
-This is done by most games (IPL too) after setting the PI.
+This is done by most games (IPL too) after setting the PI.  
+**Wait until the Busy bit is cleared after doing this before doing anything else.**
 
 ## Sector Size
 `(0x05000528: ASIC_HOST_SECBYTE)`  
