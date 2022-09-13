@@ -117,7 +117,11 @@ Every other bit are ignored.
 
 ## Current Sector
 `(0x0500051C: ASIC_CUR_SECTOR)`  
-Tells the current sector in the track, but also the Index Lock (0x60000000).
+Tells the current sector in the track?  
+`0xSSNN0000`  
+
+    SS=Sector Number (0x00~59 = Block 0, 0x5A~B3 = Block 1)
+    NN=???
 
 ## Hard Reset
 `(0x05000520: ASIC_HARD_RESET)`  
