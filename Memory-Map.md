@@ -69,4 +69,9 @@ ROM Header contains 0x80270740
     RLS = 0x02 = 3 cycles
 
 ### Modem Cassette ROM (Cartridge Domain 1)
-ROM Header contains 0x80371240 (TODO)
+ROM Header contains 0x80371240
+
+    LAT = 0x40 = 65 cycles
+    PWM = 0x12 = 19 cycles
+    PGS = 0x07 = 512 bytes page size
+    RLS = 0x03 = 4 cycles
