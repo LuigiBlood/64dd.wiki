@@ -36,6 +36,14 @@
     0x05000580 - Microsequencer RAM				(MSEQ_RAM_ADDR)
 
 ## * PI Settings *
+
+ROM header word info (just for me):
+    LAT = word >> 0 (& 0xFF)
+    PWD = word >> 8 (& 0xFF)
+    PGS = word >> 16 (& 0xF)
+    RLS = word >> 20 (& 0x3)
+    digits are like 80RPWWLL
+
 ### 64DD I/O (Cartridge Domain 2)
     LAT = 0x03 = 4 cycles
     PWM = 0x06 = 7 cycles
