@@ -38,6 +38,7 @@
 ## * PI Settings *
 
 ROM header word info (just for me):
+
     LAT = word >> 0 (& 0xFF)
     PWD = word >> 8 (& 0xFF)
     PGS = word >> 16 (& 0xF)
