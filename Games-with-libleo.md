@@ -19,6 +19,10 @@
     64DD IPL (USA)      - NDDE 00 - B034A19
     64DD TOOL IPL (JPN) - NDXJ 00 - B034A19
 
+# Tools
+
+    DD64.DRV (leowrite) -      - B014C22
+
 # Games
 
     Dezaemon 3D                                  - CDZJ - B014A26
