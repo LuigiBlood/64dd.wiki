@@ -1,5 +1,6 @@
 # Known Versions of Libleo
 
+    B014A13 - ?
     B014A17 - ?
     B034A19 - (IPL)
     B034A20 - (IPL)
@@ -34,5 +35,14 @@
     The Legend of Zelda: Ocarina of Time         - CZLJ - B014A26
     The Legend of Zelda: Ocarina of Time         - CZLE - B014A26
 
+    F-Zero X Expansion Kit                       - EFZJ - B014A26
+    Kyojin no Doshin 1                           - DKDJ - B014A26
+    Kyojin no Doshin "2"                         - DKKJ - B014A26
+    Nihon Pro Golf Tour 64                       - DPGJ - B014A26
     Mario Artist Paint Studio                    - DMPJ - B014A26
     Mario Artist Paint Studio (1999-02-11 Build) - TEST - B014A26
+    Mario Artist Talent Studio                   - DMTJ - B014A26
+    Mario Artist Communication Kit               - DMBJ - B014A13 & B014C26 (???)
+    Mario Artist Polygon Studio                  - DMGJ - B014A26
+    Randnet Disk                                 - DRDJ - B014A13 & B014A26 (???)
+    Sim City 64                                  - DSCJ - B014A26
