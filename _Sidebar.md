@@ -38,6 +38,7 @@
 * [[Japan Pro Golf Tour 64 Service]]
 
 ## Other
+* [[Games with libleo]]
 * [[File Formats]]
 * [[Paint Studio Formats]]
 * [[Talent Studio Formats]]
