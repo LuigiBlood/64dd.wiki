@@ -29,15 +29,19 @@
     Mario Party                                  - CLBJ - B014A26
     Mario Party                                  - CLBE - B014A26
     Mario Party                                  - NLBP - B014A26
+    Mario Party 2                                - NMWJ - B014A26
+    Mario Party 2                                - NMWE - B014A26
     Mario Party 2                                - NMWP - B014A26
     Pocket Monsters Stadium                      - CPSJ - B014A26
     Pocket Monsters Stadium 2                    - CP2J - B014A26
     Pokémon Stadium                              - NPOE - B014A26
     The Legend of Zelda: Ocarina of Time         - CZLJ - B014A26
     The Legend of Zelda: Ocarina of Time         - CZLE - B014A26
+    The Legend of Zelda: Ocarina of Time         - NZLP - B014A26
 
     F-Zero X Expansion Kit                       - EFZJ - B014A26
     Kyojin no Doshin 1                           - DKDJ - B014A26
+    Kyojin no Doshin 1 (Store Demo)              - DKIJ - B014A26
     Kyojin no Doshin "2"                         - DKKJ - B014A26
     Nihon Pro Golf Tour 64                       - DPGJ - B014A26
     Mario Artist Paint Studio                    - DMPJ - B014A26
