@@ -12,7 +12,27 @@
 
 # 64DD IPL
 
-    NDDJ 01 - B034A21
-    NDDJ 02 - B034A19
-    NDDE 00 - B034A19
-    NDXJ 00 - B034A19
+    64DD IPL (JPN)      - NDDJ 01 - B034A21
+    64DD IPL (JPN)      - NDDJ 02 - B034A19
+    64DD IPL (USA)      - NDDE 00 - B034A19
+    64DD TOOL IPL (JPN) - NDXJ 00 - B034A19
+
+# Games
+
+    Dezaemon 3D                                  - CDZJ - B014A26
+    F-Zero X                                     - CFZJ - B014A26
+    F-Zero X                                     - CFZE - B014A26
+    F-Zero X                                     - NFZP - B014A26
+    AI Shougi 3                                  - NS3J - B014A25
+    Mario Party                                  - CLBJ - B014A26
+    Mario Party                                  - CLBE - B014A26
+    Mario Party                                  - NLBP - B014A26
+    Mario Party 2                                - NMWP - B014A26
+    Pocket Monsters Stadium                      - CPSJ - B014A26
+    Pocket Monsters Stadium 2                    - CP2J - B014A26
+    Pokémon Stadium                              - NPOE - B014A26
+    The Legend of Zelda: Ocarina of Time         - CZLJ - B014A26
+    The Legend of Zelda: Ocarina of Time         - CZLE - B014A26
+
+    Mario Artist Paint Studio                    - DMPJ - B014A26
+    Mario Artist Paint Studio (1999-02-11 Build) - TEST - B014A26
