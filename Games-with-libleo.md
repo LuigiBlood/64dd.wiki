@@ -47,3 +47,4 @@
     Mario Artist Polygon Studio                  - DMGJ - B014A26
     Randnet Disk                                 - DRDJ - B014A13 & B014A26 (???)
     Sim City 64                                  - DSCJ - B014A26
+    Super Mario 64 Disk Version                  -      - B014A17
