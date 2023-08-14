@@ -1,9 +1,9 @@
 # Known Versions of Libleo
 
     B014A17 - ?
-    B034A19 - N64 SDK 2.0E? (IPL)
-    B034A20 - N64 SDK 2.0F? (IPL)
-    B034A21 - N64 SDK 2.0G? (IPL)
+    B034A19 - (IPL)
+    B034A20 - (IPL)
+    B034A21 - (IPL)
     B014A22 - N64 SDK 2.0H
     B014B22 - N64 SDK 2.0H (libleo_er)
     B014C22 - N64 SDK 2.0H (libleo_sp)
