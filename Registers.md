@@ -30,7 +30,7 @@ Contains 64DD status and interrupt masks.
     - Head Retracted            (0x00080000)
     - Write Protect Error       (0x00040000)
     - Mechanic Error            (0x00020000)
-    - Disk Change               (0x00010000)
+    - Disk May Have Changed     (0x00010000)
 
 ### Drive Modes
 The following bits translates to several modes:
@@ -45,6 +45,10 @@ They can tell in whether mode the 64DD drive currently is:
 
 ### BM Interrupt
 Reading this register acknowledges the BM Interrupt and releases the CART interrupt afterwards.
+
+### Disk May Have Changed
+This bit is always set when the drive believes that the N64 software should recheck if the disk has been changed.  
+This means that it is set when the drive is reset (powered on or via the reset register), or anytime when a disk has been inserted.
 
 ### 64DD Presence Check
 The software masks this status with 0x0000FFFF and if it's not 0, it means the 64DD isn't plugged in.
