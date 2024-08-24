@@ -1,6 +1,10 @@
 # Modem Library ROM
 
-The ROM is 4MB, it contains a header, as well as three different ELF library files at `0x40`, `0x100000` and `0x200000`.
+The ROM is 4MB, it contains a header, as well as three different kinds of ELF library files:
+
+    `0x40`     - Debug
+    `0x100000` - CPU
+    `0x200000` - RSP
 
 The ROM is mapped at `0x18000000`.
 
