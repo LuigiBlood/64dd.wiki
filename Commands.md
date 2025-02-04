@@ -104,17 +104,17 @@ Notice also that when each command are finished, MECHA_INT is issued.
 Since there are only 2 digits for the year, libleo assumes the year goes from 1996 to 2095.
 
 - **Set RTC Year/Month Time**  
-    This command sets the Year and Month in the real time clock.  
+    This command sets the Year and Month in the real time clock. If setting a bad BCD value, the value is zeroed out.  
     `ASIC_DATA << 0xYYMM0000` (YY = Year, MM = Month, BCD)  
     `ASIC_CMD  << 0x000F0000`
 
 - **Set RTC Day/Hour Time**  
-    This command sets the Day and Hour in the real time clock.  
+    This command sets the Day and Hour in the real time clock. If setting a bad BCD value, the value is zeroed out.  
     `ASIC_DATA << 0xDDHH0000` (DD = Day, HH = Hour, BCD)  
     `ASIC_CMD  << 0x00100000`
 
 - **Set RTC Minute/Second Time**  
-    This command sets the Minutes and Seconds in the real time clock.  
+    This command sets the Minutes and Seconds in the real time clock. If setting a bad BCD value, the value is zeroed out.  
     **THIS MUST BE CALLED LAST to initiate write to the RTC chip.**  
     `ASIC_DATA << 0xMMSS0000` (MM = Minute, SS = Second, BCD)  
     `ASIC_CMD  << 0x00110000`
@@ -134,6 +134,7 @@ Since there are only 2 digits for the year, libleo assumes the year goes from 19
     **THIS MUST BE CALLED FIRST to initiate reading info from RTC chip.**  
     `ASIC_CMD  << 0x00140000`  
     `ASIC_DATA >> 0xMMSS0000` (MM = Minute, SS = Second, BCD)
+    If bit15 is 1 then there's an error (libleo sense error 05: REAL_TIME_CLOCK_FAILURE).
 
 ### Other
 
