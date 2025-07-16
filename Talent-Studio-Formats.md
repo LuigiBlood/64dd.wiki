@@ -1,4 +1,7 @@
 # TSTLT (Talent Studio TaLenT)
+
+This format is using F3DPEX2 display lists for costumes, accessories and more. A deeper analysis hasn't really been done.
+
     0x00000 - Thumbnail (RGBA16 24x24)
     0x00480 - Header
         0x00 - u32   - Checksum (every byte starting from 0x484)
