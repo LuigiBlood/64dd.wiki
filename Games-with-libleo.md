@@ -1,16 +1,18 @@
 # Known Versions of Libleo
 
-    B014A13 - ?
-    B014A17 - ?
-    B034A19 - (IPL)
-    B034A20 - (IPL)
-    B034A21 - (IPL)
-    B014A22 - N64 SDK 2.0H
-    B014B22 - N64 SDK 2.0H (libleo_er)
-    B014C22 - N64 SDK 2.0H (libleo_sp)
-    B014A25 - N64 SDK 2.0I
-    B014A26 - N64 SDK 2.0J to 2.0L
-    B014C26 - N64 SDK 2.0J to 2.0L (libleo_sp)
+    B014A13  - ?
+    B014A17  - ?
+    B014A17X - ?
+    B034A19  - (IPL)
+    B034A20  - (IPL)
+    B034A21  - (IPL)
+    B014A22  - N64 SDK 2.0H
+    B014B22  - N64 SDK 2.0H (libleo_er)
+    B014C22  - N64 SDK 2.0H (libleo_sp)
+    B014A25  - N64 SDK 2.0I
+    B014A26  - N64 SDK 2.0J to 2.0L
+    B014C26  - N64 SDK 2.0J to 2.0L (libleo_sp)
+    B114C29  - ?
 
 # 64DD IPL
 
@@ -21,7 +23,9 @@
 
 # Tools
 
-    DD64.DRV (leowrite) -      - B014C22
+    DD64.DRV (leowrite) -      - B014A17X (2.0G)
+    DD64.DRV (leowrite) -      - B014C22  (2.0H)
+    dn                  -      - B114C29
 
 # Games
 
