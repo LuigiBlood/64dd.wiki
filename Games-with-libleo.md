@@ -12,7 +12,7 @@
     B014A25  - N64 SDK 2.0I
     B014A26  - N64 SDK 2.0J to 2.0L
     B014C26  - N64 SDK 2.0J to 2.0L (libleo_sp)
-    B114C29  - ?
+    B114C29  - (Writer)
 
 # 64DD IPL
 
